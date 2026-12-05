@@ -898,7 +898,7 @@ const GLOS=[
 ];
 GLOS.forEach(t=>AREAS.push(Object.assign({g:'C', type:'glos', pt:'Punkt 12'}, t)));
 
-/* Del D: skriva om Spanien. Ett land, fyra delar, en mening för varje område (tolv områden).
+/* Del D: skriva om Spanien. Ett land, fyra delar, en mening för varje område (tretton områden).
    Tabellen är själva texten, med svenskan under. Ingen film och ingen regelruta.
    full = övningen är hela meningar (svenska → spanska), samma meningar som i tabellen.
    all = alla meningar visas på en gång i övningen. doc = området ritas som ett arbetsblad (se .doc i stilmallen).
@@ -922,6 +922,7 @@ AREAS.push(
     ['Mat',cell('Una comida típica '+B('es')+' la paella.','En typisk maträtt är paella.')],
     ['Musik och dans',cell('El flamenco '+B('es')+' un baile famoso.','Flamenco är en känd dans.')],
     ['Sport',cell('El deporte más popular '+B('es')+' el fútbol.','Den populäraste sporten är fotboll.')],
+    ['Kändis',cell('Lamine Yamal '+B('es')+' un futbolista famoso.','Lamine Yamal är en känd fotbollsspelare.')],
     ['Städer',cell('Barcelona '+B('es')+' una ciudad muy bonita.','Barcelona är en mycket fin stad.')],
     {g:'Del 4 · Tyck till'},
     ['Dit vill jag',cell('Me '+R('gustaría')+' visitar Madrid.','Jag skulle vilja besöka Madrid.')]],
@@ -936,8 +937,9 @@ AREAS.push(
       ['___','Una comida típica es la paella.|La paella es una comida típica.','En typisk maträtt är paella.','','Maträtt heter comida. Typisk heter típica, med accent.',[10,1]],
       ['___','El flamenco es un baile famoso.','Flamenco är en känd dans.','','Dans heter baile. Känd heter famoso.',[11,1]],
       ['___','El deporte más popular es el fútbol.|El fútbol es el deporte más popular.','Den populäraste sporten är fotboll.','','Populärast heter más popular. Fútbol har accent på u.',[12,1]],
-      ['___','Barcelona es una ciudad muy bonita.','Barcelona är en mycket fin stad.','','Stad heter ciudad. Mycket fin heter muy bonita.',[13,1]],
-      ['___','Me gustaría visitar Madrid.','Jag skulle vilja besöka Madrid.','','Jag skulle vilja heter me gustaría. Besöka heter visitar.',[15,1]]],
+      ['___','Lamine Yamal es un futbolista famoso.|Un futbolista famoso es Lamine Yamal.','Lamine Yamal är en känd fotbollsspelare.','','Fotbollsspelare heter futbolista. Det slutar på -a även när det är en kille. Känd heter famoso.',[13,1]],
+      ['___','Barcelona es una ciudad muy bonita.','Barcelona är en mycket fin stad.','','Stad heter ciudad. Mycket fin heter muy bonita.',[14,1]],
+      ['___','Me gustaría visitar Madrid.','Jag skulle vilja besöka Madrid.','','Jag skulle vilja heter me gustaría. Besöka heter visitar.',[16,1]]],
   write:{
     task:'Skriv din egen text om Spanien, en mening på varje rad. Stödorden står på svenska. Tryck på ett ord om du vill se det på spanska. Tryck en gång till så hamnar det på raden.',
     parts:[
@@ -954,6 +956,7 @@ AREAS.push(
         {k:'Mat', w:[['Una comida típica','En typisk maträtt'],['es','är'],['la paella','paella'],['la tortilla','spansk omelett']]},
         {k:'Musik och dans', w:[['El flamenco','Flamenco'],['es','är'],['un baile','en dans'],['famoso','känd']]},
         {k:'Sport', w:[['El deporte','Sporten'],['más popular','populärast'],['es','är'],['el fútbol','fotboll']]},
+        {k:'Kändis', w:[['Lamine Yamal','Lamine Yamal'],['es','är'],['un futbolista','en fotbollsspelare'],['famoso','känd']]},
         {k:'Städer', w:[['Barcelona','Barcelona'],['Sevilla','Sevilla'],['es','är'],['una ciudad','en stad'],['muy bonita','mycket fin']]}]},
       {t:'Del 4 · Tyck till', rows:[
         {k:'Dit vill jag', w:[['Me gustaría','Jag skulle vilja'],['visitar','besöka'],['Madrid','Madrid'],['Barcelona','Barcelona'],['porque','därför att']]}]}]}}
@@ -1207,13 +1210,13 @@ function showStd(a){
    ett tryck visar spanskan på det ordet, nästa tryck lägger det på raden. Knappen visar eller döljer alla.
    Raderna sätts ihop till en text. Det han skrivit sparas i webbläsaren på den här enheten. */
 const WKEY='spanskaprovet-3dec-spanien-rader';
-let wVals=[], wLast=null;
+let wVals=[], wLabs=[], wLast=null;
 function wOut(){
   const done=wVals.map(v=>v.trim()).filter(Boolean), o=$('#wOut');
   o.textContent=done.join(' ')||'Texten byggs upp här när du skriver på raderna.'; o.classList.toggle('empty',!done.length);
   $('#wCount').textContent=done.length+' av '+wVals.length+' rader skrivna';
 }
-function wSave(){ try{ localStorage.setItem(WKEY,JSON.stringify(wVals)); }catch(e){} wOut(); }
+function wSave(){ try{ const o={}; wLabs.forEach((l,i)=>{ if(wVals[i]) o[l]=wVals[i]; }); localStorage.setItem(WKEY,JSON.stringify(o)); }catch(e){} wOut(); }
 function wInsert(inp,x){
   if(!inp) return;
   const end=inp.value.length, on=document.activeElement===inp, st=on?(inp.selectionStart??end):end, en=on?(inp.selectionEnd??st):end;
@@ -1227,8 +1230,11 @@ function showWrite(a){
   $('#wTask').textContent=w.task;
   $('#wRows').innerHTML=w.parts.map(p=>'<span class="kicker wpart">'+p.t+'</span>'+p.rows.map(r=>{const i=k++;
     return '<div class="wrow"><label class="wk" for="w'+i+'">'+r.k+'</label><div class="bank">'+r.w.map(x=>'<button type="button" data-k="'+i+'" data-w="'+x[0]+'"'+(x[0]!==x[1]?' data-h':'')+'><b>'+x[0]+'</b>'+(x[0]!==x[1]?'<small>'+x[1]+'</small>':'')+'</button>').join('')+'</div><input type="text" class="winp" id="w'+i+'" data-k="'+i+'" autocomplete="off" autocapitalize="sentences" autocorrect="off" spellcheck="false" aria-label="'+r.k+': skriv din mening"></div>';}).join('')).join('');
-  wVals=Array(k).fill('');
-  try{ const saved=JSON.parse(localStorage.getItem(WKEY)||'[]'); if(Array.isArray(saved)) saved.forEach((v,i)=>{ if(i<k&&typeof v==='string') wVals[i]=v; }); }catch(e){}
+  wVals=Array(k).fill(''); wLabs=w.parts.flatMap(p=>p.rows.map(r=>r.k));
+  try{ let saved=JSON.parse(localStorage.getItem(WKEY)||'{}');
+    if(Array.isArray(saved)){ const o={}; wLabs.filter(l=>l!=='Kändis').forEach((l,i)=>{ if(typeof saved[i]==='string') o[l]=saved[i]; }); saved=o; }   // äldre sparning: en lista i radordningen före Kändis
+    wLabs.forEach((l,i)=>{ if(saved&&typeof saved[l]==='string') wVals[i]=saved[l]; });
+  }catch(e){}
   $$('#wRows .winp').forEach(inp=>{ inp.value=wVals[+inp.dataset.k];
     inp.addEventListener('focus',()=>{wLast=inp;});
     inp.addEventListener('input',()=>{wVals[+inp.dataset.k]=inp.value;wSave();}); });
