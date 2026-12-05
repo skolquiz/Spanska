@@ -148,16 +148,30 @@ td.f .svc{display:block;font-family:var(--font-body);font-weight:400;font-size:.
 .q input{font:inherit;font-family:var(--font-display);font-weight:800;color:var(--fg);background:var(--soft);border:0;border-bottom:3px solid var(--fg);border-radius:6px 6px 0 0;padding:1px 6px;margin:0 2px;text-align:center;max-width:100%}
 .q input:focus{outline:3px solid var(--focus);outline-offset:1px}
 .q .inf{font-weight:400;color:var(--muted);white-space:nowrap}
-.q .sv,.q .fb{font-size:.9rem;display:none}
-.q .sv{color:var(--muted)}
+.q .sv{font-size:.9rem;display:none;color:var(--muted)}
 .qs.sv .q .sv{display:block}
 .q.ok{border-color:var(--ok)} .q.ok input{border-bottom-color:var(--ok);color:var(--ok)}
 .q.almost{border-color:var(--warn)} .q.almost input{border-bottom-color:var(--warn)}
 .q.no{border-color:var(--red)} .q.no input{border-bottom-color:var(--red)}
+.q.no input,.q.almost input{text-decoration:line-through;color:var(--muted)}
 .q.shown input{color:var(--red)} .q.shown input.b{color:var(--blue)}
-.q.ok .fb,.q.almost .fb,.q.no .fb,.q.shown .fb{display:block;font-weight:700}
-.q.ok .fb{color:var(--ok)} .q.no .fb{color:var(--red)}
-.q .fb b{font-family:var(--font-display);font-weight:800}
+.q.act{box-shadow:0 0 0 2px var(--fg)}
+/* efter ett svar: rätt svar ringas in i meningen, sedan omdöme, varför och raden ur tabellen */
+.q input.ring{outline:3px solid var(--ok);outline-offset:2px}
+.q .ans{display:inline-block;font-family:var(--font-display);font-weight:800;outline:3px solid var(--ok);outline-offset:1px;border-radius:8px;padding:0 8px;margin:0 6px 0 8px}
+.q .fb{display:none;flex-direction:column;gap:6px;font-size:.95rem;margin-top:4px}
+.q.ok .fb,.q.almost .fb,.q.no .fb,.q.shown .fb{display:flex}
+.q .vd{font-weight:700}
+.q.ok .vd{color:var(--ok)} .q.no .vd{color:var(--red)} .q.almost .vd{color:var(--warn)}
+.q .vd b,.q .why b{font-family:var(--font-display);font-weight:800}
+.mini{display:flex;flex-direction:column;gap:2px;border:1px solid var(--line);border-radius:10px;padding:6px 8px;background:var(--soft)}
+.mini table{font-size:.92rem}
+.mini th,.mini td{border-bottom:0}
+.mini th{padding-bottom:0}
+.mini td.f{cursor:default;font-size:1rem}
+td.ring{outline:3px solid var(--ok);outline-offset:-3px;border-radius:10px}
+tr.ringrow{outline:3px solid var(--ok);outline-offset:-2px;border-radius:10px}
+.hide td.f.ring .es{filter:none}
 .acts{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .keys{display:flex;gap:4px;margin-left:auto}
 .keys button{border:2px solid var(--line);background:var(--surface);border-radius:8px;min-width:34px;height:34px;font-weight:700;cursor:pointer}
@@ -165,6 +179,7 @@ td.f .svc{display:block;font-family:var(--font-body);font-weight:400;font-size:.
 .work{display:flex;flex-direction:column;gap:16px}
 @media (min-width:1100px){
   .work{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.9fr);align-items:start}
+  .work.solo{grid-template-columns:1fr}
   .work .cols.one .qs{grid-template-columns:repeat(2,minmax(0,1fr))}
   .work .cols:not(.one){grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
 }
@@ -208,6 +223,105 @@ td.f .svc{display:block;font-family:var(--font-body);font-weight:400;font-size:.
 .gdone p{font-family:var(--font-display);font-weight:800;font-size:1.3rem}
 @media (prefers-reduced-motion:reduce){.fin{transition:none}}
 
+/* hela meningar: svenskan står som fråga och han skriver hela meningen på spanska */
+.q.full{gap:6px}
+.q .ask{font-weight:700;font-size:1.08rem}
+.q.full .s{line-height:1.4}
+.q input.wide{width:100%;margin:0;padding:6px 8px;text-align:left;font-size:1.05rem}
+.q .ans.full{display:block;margin:2px 0 0;padding:4px 8px;font-size:1.05rem}
+.q .hintb{align-self:flex-start}
+/* skriv själv: en rad per område. Stödorden står redan där, han skriver meningen bredvid. */
+.wrows{display:flex;flex-direction:column}
+.wpart{margin-top:14px;padding:6px 8px;background:var(--soft);color:var(--fg)}
+.wrow{display:grid;grid-template-columns:9.5rem minmax(0,1fr) minmax(0,1.15fr);gap:8px 14px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+@media (max-width:860px){.wrow{grid-template-columns:1fr}}
+.wk{font-weight:700}
+.bank{display:flex;flex-wrap:wrap;gap:6px}
+.bank button{display:inline-flex;flex-direction:column;align-items:flex-start;justify-content:center;min-height:2.75rem;border:2px solid var(--line);background:var(--surface);border-radius:10px;padding:3px 10px;line-height:1.25;cursor:pointer}
+.bank button:hover{border-color:var(--fg)}
+.bank button b{font-family:var(--font-display);font-weight:800}
+.bank button small{font-size:.75rem;color:var(--muted)}
+/* spanskan dold: stödordet står på svenska, streckad ram. Ett tryck visar spanskan på just det ordet. */
+.wrows.hide .bank button[data-h]:not(.show){border-style:dashed}
+.wrows.hide .bank button[data-h]:not(.show) b{display:none}
+.wrows.hide .bank button[data-h]:not(.show) small{font-size:1rem;font-weight:600;color:var(--fg)}
+.winp{width:100%;font:inherit;font-family:var(--font-display);font-weight:800;font-size:1.05rem;color:var(--fg);background:var(--soft);border:0;border-bottom:3px solid var(--fg);border-radius:6px 6px 0 0;padding:7px 8px}
+.winp:focus{outline:3px solid var(--focus);outline-offset:1px}
+.wout{display:flex;flex-direction:column;gap:6px}
+.wtextout{background:var(--soft);border-radius:12px;padding:12px 14px;min-height:3.4em;font-size:1.1rem;line-height:1.6;max-width:75ch}
+.wtextout.empty{color:var(--muted)}
+
+/* arbetsblad (a.doc): ett vitt blad, en enda font, mindre text och tunna linjer.
+   Delarna ligger under varandra och meningarna har samma nummer i alla delar. */
+#area.doc{background:var(--surface);border:1px solid var(--line);border-radius:4px;box-shadow:0 1px 4px rgba(0,0,0,.08);width:100%;max-width:940px;margin-inline:auto;padding:28px 36px 30px;gap:24px;font-size:15px;line-height:1.45;--sm:13px}
+#area.doc *{font-family:var(--font-body)}
+#area.doc h2{font-size:1.4em;font-weight:700}
+#area.doc .kicker{font-size:var(--sm);letter-spacing:0;text-transform:none;font-weight:400}
+#area.doc .back{padding:2px 10px;font-size:var(--sm);font-weight:400;border-width:1px}
+#area.doc .card{border:0;border-radius:0;padding:0;background:none;gap:10px}
+#area.doc .work{display:flex;flex-direction:column;align-items:stretch;gap:24px}
+#area.doc .cols{grid-template-columns:1fr;gap:24px}
+#area.doc .side{gap:6px}
+#area.doc .lab{min-height:0;padding-bottom:4px;border-bottom:1px solid var(--fg)}
+#area.doc .lab .kicker{font-size:1em;font-weight:700;color:var(--fg)}
+#area.doc .pill{border-width:1px;padding:1px 10px;font-size:var(--sm);font-weight:400}
+#area.doc .nav{border-width:1px;padding:4px 14px;font-size:1em}
+#area.doc .keys button{min-width:28px;height:28px;border-width:1px;border-radius:4px;font-size:1em;font-weight:400}
+/* del 1: texten. Nummer, område, spanska och svenska på samma rad */
+#area.doc table{font-size:1em}
+#area.doc thead{display:none}
+#area.doc tbody,#area.doc .qs,#area.doc .wrows{counter-reset:n}
+#area.doc th,#area.doc td{padding:4px 6px;vertical-align:baseline}
+#area.doc tr:last-child td{border-bottom:1px solid var(--line)}
+#area.doc tr.sub th,#area.doc .qg,#area.doc .wpart{display:block;margin:0;padding:12px 6px 3px;background:none;border-bottom:1px solid var(--line);color:var(--muted);font-size:var(--sm);font-weight:700;letter-spacing:0;text-transform:none;text-align:left}
+#area.doc tr.sub th{display:table-cell}
+#area.doc td.who{width:11em;font-size:1em;color:var(--muted);padding-left:calc(6px + 1.8em);text-indent:-1.8em}
+#area.doc td.who::before{text-indent:0}
+#area.doc td.who::before,#area.doc .q::before,#area.doc .wk::before{counter-increment:n;content:counter(n);display:inline-block;width:1.8em;color:var(--muted)}
+#area.doc td.f{font-size:1em;font-weight:400}
+#area.doc .pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 16px;align-items:baseline}
+#area.doc .pair .es{font-weight:700}
+#area.doc td.f .svc{font-size:1em}
+#area.doc td.ring{outline-width:2px;outline-offset:-2px;border-radius:3px}
+/* del 2: öva. En rad per mening: nummer, svenska, skrivrad, ledtråd */
+#area.doc .qs{display:flex;flex-direction:column;gap:0}
+#area.doc .q{display:grid;grid-template-columns:1.8em minmax(0,1fr) minmax(0,1.3fr) auto;gap:3px 10px;align-items:baseline;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:5px 6px;background:none}
+#area.doc .q::before{grid-column:1;grid-row:1;width:auto}
+#area.doc .q .ask{grid-column:2;grid-row:1;font-size:1em;font-weight:400}
+#area.doc .q .s{grid-column:3;grid-row:1;font-size:1em;line-height:1.3}
+#area.doc .q .hintb{grid-column:4;grid-row:1;align-self:center}
+#area.doc .q .ans.full,#area.doc .q .hint,#area.doc .q .fb{grid-column:3 / span 2}
+#area.doc .q input.wide,#area.doc .winp{font-size:1em;font-weight:700;padding:3px 6px;background:none;border-bottom:1px solid var(--fg);border-radius:0}
+#area.doc .q input.ring{outline-width:2px;outline-offset:0;border-radius:3px}
+#area.doc .q.ok input{border-bottom-color:var(--ok)}
+#area.doc .q.act{box-shadow:none;background:var(--soft)}
+#area.doc .q .ans.full{font-size:1em;font-weight:700;outline-width:2px;border-radius:3px;margin:3px 0 1px;padding:2px 6px}
+#area.doc .q .fb{flex-direction:row;flex-wrap:wrap;gap:0 8px;font-size:var(--sm);margin:0}
+#area.doc .q .fb .resetb{margin-left:auto}
+#area.doc .q .hint{font-size:var(--sm);color:var(--muted)}
+#area.doc .q .vd b,#area.doc .q .why b{font-weight:700}
+/* del 3: egen text. Nummer och område, stödord, skrivrad */
+#area.doc .wrow{grid-template-columns:11em minmax(0,1.25fr) minmax(0,1fr);gap:4px 10px;padding:5px 6px}
+#area.doc .wk{font-weight:400;color:var(--muted)}
+#area.doc .bank{gap:4px}
+#area.doc .bank button{min-height:0;border-width:1px;border-radius:5px;padding:2px 7px;line-height:1.25;font-size:var(--sm)}
+#area.doc .bank button b{font-weight:700}
+#area.doc .bank button small{font-size:1em}
+#area.doc .wrows.hide .bank button[data-h]:not(.show) small{font-size:1em;font-weight:400}
+#area.doc .wout .lab{border-bottom:0;padding-bottom:0}
+#area.doc .wtextout{font-size:1em;line-height:1.55;background:none;border:1px solid var(--line);border-radius:4px;padding:10px 12px;max-width:none}
+@media (max-width:760px){
+  #area.doc{padding:16px 12px 20px;gap:20px}
+  #area.doc td.who{width:auto}
+  #area.doc .pair{grid-template-columns:1fr}
+  #area.doc .q{grid-template-columns:1.8em minmax(0,1fr) auto}
+  #area.doc .q .hintb{grid-column:3}
+  #area.doc .q .s{grid-column:2 / span 2;grid-row:2}
+  #area.doc .q .ans.full,#area.doc .q .hint,#area.doc .q .fb{grid-column:2 / span 2}
+  #area.doc .wrow{grid-template-columns:1fr}
+  #area.doc .q input.wide,#area.doc .winp{font-size:16px}
+}
+
 .nextrow{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .nav{border:2px solid var(--fg);background:var(--fg);color:var(--bg);border-radius:999px;padding:9px 16px;font-weight:700;cursor:pointer}
 .nav.ghost{background:transparent;color:var(--fg)}
@@ -221,6 +335,7 @@ td.f .svc{display:block;font-family:var(--font-body);font-weight:400;font-size:.
     <div class="brand"><div class="flag" aria-hidden="true"><span></span><span></span><span></span></div><span class="kicker">Spanska 9 · provet torsdag 3 december</span></div>
     <h1>Spanskaprovet 3 december</h1>
     <p class="lead">Allt på lärarens lista, i tre delar. Börja uppifrån och ta ett område i taget.</p>
+    <button class="nav" id="newBtn" style="align-self:flex-start">Ny uppgift: skriv om Spanien →</button>
     <div class="sum" id="sum"></div>
     <div id="menu" class="stack"></div>
     <div class="foot"><button class="back" id="resetBtn">Nollställ framstegen</button><span>Framstegen sparas i webbläsaren på den här enheten.</span></div>
@@ -231,7 +346,7 @@ td.f .svc{display:block;font-family:var(--font-body);font-weight:400;font-size:.
     <div><p class="kicker" id="aPt"></p><h2 id="aTitle"></h2></div>
 
     <div class="work" id="vStd">
-      <div class="card">
+      <div class="card" id="leftCard">
         <div class="film" id="film">
           <div class="lab"><span class="kicker">Steg 1 · Titta: så fungerar det</span><span class="kicker" id="fCount">Mening 1 av 4</span></div>
           <div class="screen">
@@ -259,10 +374,21 @@ td.f .svc{display:block;font-family:var(--font-body);font-weight:400;font-size:.
               <div class="pills"><button class="pill" id="svBtn" aria-pressed="false">Visa svenska</button><button class="pill" id="moreBtn">Nya meningar</button></div>
             </div>
             <div class="qs" id="aQs"></div>
-            <div class="acts"><button class="nav" id="checkBtn">Rätta</button><button class="nav ghost" id="factBtn">Visa facit</button>
+            <div class="acts"><button class="nav" id="checkBtn">Rätta</button><button class="nav ghost" id="factBtn">Visa facit</button><button class="nav ghost" id="clearBtn" hidden>Nollställ alla</button>
               <div class="keys" id="keys" aria-label="Bokstäver med accent"><button>á</button><button>é</button><button>í</button><button>ó</button><button>ú</button><button>ñ</button></div></div>
           </div>
         </div>
+      </div>
+    </div>
+
+    <div class="card" id="vWrite" hidden>
+      <div class="stack" style="gap:4px"><div class="lab"><span class="kicker" id="wLab">Skriv din egen text</span><button class="pill" id="wHide" aria-pressed="true">Visa spanskan</button></div><p id="wTask" style="max-width:75ch"></p></div>
+      <div class="wrows" id="wRows"></div>
+      <div class="acts"><span class="kicker" id="wCount"></span>
+        <div class="keys" id="wKeys" aria-label="Bokstäver med accent"><button>á</button><button>é</button><button>í</button><button>ó</button><button>ú</button><button>ñ</button></div></div>
+      <div class="wout">
+        <div class="lab"><span class="kicker">Din text</span><button class="pill" id="wCopy">Kopiera texten</button></div>
+        <p class="wtextout" id="wOut"></p>
       </div>
     </div>
 
@@ -349,7 +475,7 @@ const AREAS=[
   qs:[['Yo ___ quince años.','tengo','Jag är femton år.'],['¿Cuántos años ___ tú?','tienes','Hur gammal är du?'],['Mi hermano ___ dieciocho años.','tiene','Min bror är arton år.'],['Nosotros ___ un perro.','tenemos','Vi har en hund.'],
       ['¿Vosotros ___ hambre?','tenéis','Är ni hungriga?'],['Mis padres ___ un coche.','tienen','Mina föräldrar har en bil.'],['Yo ___ un hermano.','tengo','Jag har en bror.'],['¿Tú ___ mascota?','tienes','Har du husdjur?'],
       ['Luna ___ cinco años.','tiene','Luna är fem år.'],['Nosotros ___ clase de español.','tenemos','Vi har spansklektion.'],['Mis amigos ___ muchos videojuegos.','tienen','Mina kompisar har många dataspel.'],['Yo no ___ tiempo.','tengo','Jag har inte tid.'],
-      ['Yo ___ que estudiar.','tengo','Jag måste plugga.','','Tener + que = måste'],['¿Tú ___ que trabajar hoy?','tienes','Måste du jobba idag?','','Tener + que = måste'],['Nosotros ___ que entrenar más.','tenemos','Vi måste träna mer.','','Tener + que = måste'],['Mis amigos ___ que ir a casa.','tienen','Mina kompisar måste gå hem.','','Tener + que = måste']]},
+      ['Yo ___ que estudiar.','tengo','Jag måste plugga.','','Tener och que betyder tillsammans måste.'],['¿Tú ___ que trabajar hoy?','tienes','Måste du jobba idag?','','Tener och que betyder tillsammans måste.'],['Nosotros ___ que entrenar más.','tenemos','Vi måste träna mer.','','Tener och que betyder tillsammans måste.'],['Mis amigos ___ que ir a casa.','tienen','Mina kompisar måste gå hem.','','Tener och que betyder tillsammans måste.']]},
  {id:'ser', pt:'Punkt 2', h:'SER', d:'att vara – sådant som gäller alltid',
   g:'A', m:['SER – vara (alltid)','<b>ser</b> = vara · gäller alltid: vem, varifrån, hur man är','Soy de Mora.','Jag är från Mora.'],
   rule:{fx:C('ser','byter efter vem','b')+' = vara '+C('gäller alltid'), pts:[['Vem någon är','Eres mi amigo.','Du är min kompis.'],['Varifrån','Somos de Suecia.','Vi är från Sverige.'],['Hur någon är eller ser ut','Adam es alto.','Adam är lång.'],['Färg','La casa es roja.','Huset är rött.']]},
@@ -435,7 +561,7 @@ const AREAS=[
   qs:[['Yo ___ Alex.','soy','Jag är Alex.','b','SER – vem jag är'],['Yo ___ en el gimnasio.','estoy','Jag är på gymmet.','','ESTAR – var jag är'],['Mi perro ___ simpático.','es','Min hund är snäll.','b','SER – hur han är'],['Mi hermano ___ enfermo.','está','Min bror är sjuk.','','ESTAR – hur han mår'],
       ['Nosotros ___ de Suecia.','somos','Vi är från Sverige.','b','SER – varifrån vi kommer'],['¿Dónde ___ tú?','estás','Var är du?','','ESTAR – var du är'],['Hoy yo ___ cansado.','estoy','Idag är jag trött.','','ESTAR – hur jag mår'],['Adam ___ alto.','es','Adam är lång.','b','SER – hur han ser ut'],
       ['Mis padres ___ en Estocolmo.','están','Mina föräldrar är i Stockholm.','','ESTAR – var de är'],['Tú ___ mi amigo.','eres','Du är min kompis.','b','SER – vem du är'],['¿Cómo ___ vosotros?','estáis','Hur mår ni?','','ESTAR – hur ni mår'],['Ellos ___ suecos.','son','De är svenskar.','b','SER – varifrån de kommer'],
-      ['Mi hermano ___ listo. (smart)','es','Min bror är smart.','b','SER – smart är han alltid'],['¿Vosotros ___ listos? (redo)','estáis','Är ni redo?','','ESTAR – redo är man just nu'],['Bill Gates ___ rico. (rik)','es','Bill Gates är rik.','b','SER – rik är han hela tiden'],['La pizza ___ rica. (god)','está','Pizzan är god.','','ESTAR – så smakar den just nu']]},
+      ['Mi hermano ___ listo. (smart)','es','Min bror är smart.','b','SER – att han är smart'],['¿Vosotros ___ listos? (redo)','estáis','Är ni redo?','','ESTAR – att ni är redo'],['Bill Gates ___ rico. (rik)','es','Bill Gates är rik.','b','SER – att han är rik'],['La pizza ___ rica. (god)','está','Pizzan är god.','','ESTAR – hur pizzan smakar']]},
  {id:'nutid', pt:'Punkt 3', h:'Nutid', d:'det man gör nu eller brukar göra',
   g:'A', m:['Nutid – jag pratar, jag äter','verbet utan <b>-ar / -er / -ir</b> + ändelse för vem','Hablo español.','Jag pratar spanska.'],
   rule:{fx:C('habl','verbet utan -ar')+' + '+C('o','ändelse för vem','r'), pts:[['Jag-formen slutar alltid på -o','hablo · como · vivo','jag pratar · jag äter · jag bor'],['-er och -ir böjs lika, utom för vi och ni','comemos · vivimos','vi äter · vi bor'],['Verb som inte står i tabellen','estudiar → estudio','böjs som hablar, eftersom det slutar på -ar']]},
@@ -516,7 +642,7 @@ const AREAS=[
   qs:[['Yo ___ pizza. (comer)','he comido','Jag har ätit pizza.'],['Tú ___ con Adam. (hablar)','has hablado','Du har pratat med Adam.'],['Mi hermano ___ en Mora. (vivir)','ha vivido','Min bror har bott i Mora.'],['Nosotros ___ en casa. (comer)','hemos comido','Vi har ätit hemma.'],
       ['Ellos ___ música. (escuchar)','han escuchado','De har lyssnat på musik.'],['Yo ___ en el gimnasio. (entrenar)','he entrenado','Jag har tränat på gymmet.'],['¿Vosotros ___ mucho? (estudiar)','habéis estudiado','Har ni pluggat mycket?'],['Tú ___ mucho. (correr)','has corrido','Du har sprungit mycket.'],
       ['Mi padre ___ hoy. (trabajar)','ha trabajado','Min pappa har jobbat idag.'],['Nosotros ___ agua. (beber)','hemos bebido','Vi har druckit vatten.'],['Yo ___ a videojuegos. (jugar)','he jugado','Jag har spelat dataspel.'],['Mis amigos ___ a la playa. (ir)','han ido','Mina kompisar har åkt till stranden.'],
-      ['¿Qué ___ tú este verano? (hacer)','has hecho','Vad har du gjort i sommar?','','Hacer har en egen form: hecho'],['Yo ___ una película. (ver)','he visto','Jag har sett en film.','','Ver har en egen form: visto'],['Nosotros ___ un viaje. (hacer)','hemos hecho','Vi har gjort en resa.','','Hacer har en egen form: hecho'],['Ellos ___ pingüinos. (ver)','han visto','De har sett pingviner.','','Ver har en egen form: visto']]},
+      ['¿Qué ___ tú este verano? (hacer)','has hecho','Vad har du gjort i sommar?','','Hacer har en egen form: hecho.'],['Yo ___ una película. (ver)','he visto','Jag har sett en film.','','Ver har en egen form: visto.'],['Nosotros ___ un viaje. (hacer)','hemos hecho','Vi har gjort en resa.','','Hacer har en egen form: hecho.'],['Ellos ___ pingüinos. (ver)','han visto','De har sett pingviner.','','Ver har en egen form: visto.']]},
  {id:'pagaende', pt:'Punkt 6', h:'Håller på', d:'just nu: estar + -ando / -iendo',
   g:'A', m:['Pågående form – jag håller på att …','<b>estar</b> + <b>-ando / -iendo</b>','Estoy comiendo.','Jag äter just nu.'],
   rule:{fx:C('estar','byter efter vem','r')+' + '+C('-ando / -iendo','slutet visar tiden','y')+' = håller på', pts:[['-ar blir -ando','hablar → hablando','pratar just nu'],['-er och -ir blir -iendo','comer → comiendo · vivir → viviendo','äter just nu · bor just nu'],['Egna former','leer → leyendo · dormir → durmiendo','läser just nu · sover just nu']]},
@@ -548,7 +674,7 @@ const AREAS=[
   qs:[['Yo ___ ahora. (comer)','estoy comiendo','Jag äter just nu.'],['Tú ___ por teléfono. (hablar)','estás hablando','Du pratar i telefon just nu.'],['Mi padre ___. (cocinar)','está cocinando','Min pappa lagar mat just nu.'],['Nosotros ___ la tele. (ver)','estamos viendo','Vi tittar på tv just nu.'],
       ['Ellos ___ al fútbol. (jugar)','están jugando','De spelar fotboll just nu.'],['Yo ___ español. (estudiar)','estoy estudiando','Jag pluggar spanska just nu.'],['¿Qué ___ tú? (hacer)','estás haciendo','Vad gör du just nu?'],['Mi hermano ___ un mensaje. (escribir)','está escribiendo','Min bror skriver ett meddelande just nu.'],
       ['Nosotros ___ música. (escuchar)','estamos escuchando','Vi lyssnar på musik just nu.'],['¿Vosotros ___? (trabajar)','estáis trabajando','Jobbar ni just nu?'],['Luna ___ agua. (beber)','está bebiendo','Luna dricker vatten just nu.'],['Mis padres ___ en el parque. (correr)','están corriendo','Mina föräldrar springer i parken just nu.'],
-      ['Yo ___ un libro. (leer)','estoy leyendo','Jag läser en bok just nu.','','Leer har en egen form: leyendo'],['Mi perro ___. (dormir)','está durmiendo','Min hund sover just nu.','','Dormir har en egen form: durmiendo'],['¿Qué ___ vosotros? (leer)','estáis leyendo','Vad läser ni just nu?','','Leer har en egen form: leyendo'],['Los niños ___. (dormir)','están durmiendo','Barnen sover just nu.','','Dormir har en egen form: durmiendo']]},
+      ['Yo ___ un libro. (leer)','estoy leyendo','Jag läser en bok just nu.','','Leer har en egen form: leyendo.'],['Mi perro ___. (dormir)','está durmiendo','Min hund sover just nu.','','Dormir har en egen form: durmiendo.'],['¿Qué ___ vosotros? (leer)','estáis leyendo','Vad läser ni just nu?','','Leer har en egen form: leyendo.'],['Los niños ___. (dormir)','están durmiendo','Barnen sover just nu.','','Dormir har en egen form: durmiendo.']]},
  {id:'femverb', type:'ref', pt:'Punkt 1–6', h:'De fem verben', d:'alla former på en sida',
   g:'A', m:['De fem verben på en sida','<b>tener</b> · <b>ser</b> · <b>estar</b> · <b>ir</b> · <b>haber</b> i alla sex former','Tengo · soy · estoy · voy · he','jag har · är · är · går · har'],
   rule:{k:'Samma slut i alla verb', fx:C('tú','-s','y')+C('nosotros','-mos','y')+C('vosotros','-is','y')+C('ellos','-n','y'),
@@ -620,9 +746,9 @@ const AREAS=[
     ['ni',E('vosotros / vosotras'),cell('vosotros '+B('sois'),'ni är')],
     ['de',E('ellos / ellas'),cell('ellos '+B('son'),'de är')],
     ['Ni <small>artigt</small>',E('ustedes'),cell('ustedes '+B('son'),'Ni är')]],
-  qs:[['___ soy Alex.','Yo','Jag är Alex.','','Soy hör ihop med yo'],['¿___ eres de Suecia?','Tú','Är du från Sverige?','','Eres hör ihop med tú'],['___ es mi hermano.','Él','Han är min bror.','','Hermano är en kille → él'],['___ es mi hermana.','Ella','Hon är min syster.','','Hermana är en tjej → ella'],
-      ['___ somos de Mora.','Nosotros|Nosotras','Vi är från Mora.','','Somos hör ihop med nosotros'],['¿___ sois hermanos?','Vosotros','Är ni syskon?','','Sois hör ihop med vosotros'],['___ son mis amigos.','Ellos','De är mina kompisar.','','Son hör ihop med ellos'],['¿Cómo está ___, señor López?','usted','Hur mår Ni, herr López?','','Artigt till en vuxen → usted'],
-      ['___ tengo quince años.','Yo','Jag är femton år.','','Tengo hör ihop med yo'],['___ son mis hermanas.','Ellas','De är mina systrar.','','Bara tjejer → ellas'],['___ vivimos en Suecia.','Nosotros|Nosotras','Vi bor i Sverige.','','Vivimos slutar på -mos → nosotros'],['¿___ tienes un perro?','Tú','Har du en hund?','','Tienes slutar på -s → tú']]},
+  qs:[['___ soy Alex.','Yo','Jag är Alex.','','Soy betyder jag är. Jag heter yo.'],['¿___ eres de Suecia?','Tú','Är du från Sverige?','','Eres betyder du är. Du heter tú, med accent.'],['___ es mi hermano.','Él','Han är min bror.','','En bror är en kille. Han heter él, med accent.'],['___ es mi hermana.','Ella','Hon är min syster.','','En syster är en tjej. Hon heter ella.'],
+      ['___ somos de Mora.','Nosotros|Nosotras','Vi är från Mora.','','Somos betyder vi är. Vi heter nosotros. Är alla tjejer säger man nosotras.'],['¿___ sois hermanos?','Vosotros','Är ni syskon?','','Sois betyder ni är. Ni heter vosotros.'],['___ son mis amigos.','Ellos','De är mina kompisar.','','Son betyder de är. De heter ellos.'],['¿Cómo está ___, señor López?','usted','Hur mår Ni, herr López?','','Till en vuxen som man inte känner säger man usted. Det betyder Ni.'],
+      ['___ tengo quince años.','Yo','Jag är femton år.','','Tengo betyder jag har. Jag heter yo.'],['___ son mis hermanas.','Ellas','De är mina systrar.','','Systrar är bara tjejer. Då heter de ellas.'],['___ vivimos en Suecia.','Nosotros|Nosotras','Vi bor i Sverige.','','Vivimos slutar på -mos. Det betyder vi, och vi heter nosotros.'],['¿___ tienes un perro?','Tú','Har du en hund?','','Tienes slutar på -s. Det betyder du, och du heter tú.']]},
  {id:'poss', pt:'Punkt 8', h:'Min, din, hans, vår …', d:'possessiva pronomen',
   g:'B', m:['Min, din, hans, vår …','Orden som säger <b>vems</b> något är. De kallas possessiva pronomen.','Mi perro. Mis perros.','Min hund. Mina hundar.'],
   rule:{pts:[
@@ -655,9 +781,9 @@ const AREAS=[
     ['vår, vårt · våra',cell(R('nuestro')+' perro<br>'+R('nuestra')+' casa','vår hund · vårt hus'),cell(R('nuestros')+' perros<br>'+R('nuestras')+' casas','våra hundar · våra hus')],
     ['er, ert · era',cell(R('vuestro')+' amigo<br>'+R('vuestra')+' casa','er kompis · ert hus'),cell(R('vuestros')+' amigos<br>'+R('vuestras')+' casas','era kompisar · era hus')],
     ['deras, Er · Era',cell(R('su')+' primo','deras kusin'),cell(R('sus')+' primos','deras kusiner')]],
-  qs:[['___ perro se llama Luna. (min)','Mi','Min hund heter Luna.','','En sak → mi'],['¿Cómo se llama ___ hermano? (din)','tu','Vad heter din bror?','','Din → tu, utan accent'],['___ padres viven en Mora. (mina)','Mis','Mina föräldrar bor i Mora.','','Flera → mis'],['Adam y ___ amigos juegan al fútbol. (hans)','sus','Adam och hans kompisar spelar fotboll.','','Hans + flera → sus'],
-      ['___ casa es roja. (vårt)','Nuestra','Vårt hus är rött.','','Casa är ett la-ord → nuestra'],['___ perro es simpático. (vår)','Nuestro','Vår hund är snäll.','','Perro är ett el-ord → nuestro'],['¿Dónde están ___ libros? (era)','vuestros','Var är era böcker?','','Libros: flera, el-ord → vuestros'],['Ella vive con ___ familia. (sin)','su','Hon bor med sin familj.','','Sin, en sak → su'],
-      ['___ amigos son de Mora. (mina)','Mis','Mina kompisar är från Mora.','','Flera → mis'],['¿___ madre trabaja hoy? (din)','Tu','Jobbar din mamma idag?','','Din, en person → tu'],['___ primos viven en Suecia. (våra)','Nuestros','Våra kusiner bor i Sverige.','','Primos: flera, el-ord → nuestros'],['Mis padres y ___ perro están en casa. (deras)','su','Mina föräldrar och deras hund är hemma.','','Deras + en sak → su']]},
+  qs:[['___ perro se llama Luna. (min)','Mi','Min hund heter Luna.','','Min heter mi. Det är en hund, så det blir inget -s.'],['¿Cómo se llama ___ hermano? (din)','tu','Vad heter din bror?','','Din heter tu, utan accent. Med accent betyder tú du.'],['___ padres viven en Mora. (mina)','Mis','Mina föräldrar bor i Mora.','','Föräldrarna är flera. Då får mi ett -s: mis.'],['Adam y ___ amigos juegan al fútbol. (hans)','sus','Adam och hans kompisar spelar fotboll.','','Hans heter su. Kompisarna är flera, så det blir sus.'],
+      ['___ casa es roja. (vårt)','Nuestra','Vårt hus är rött.','','Hus heter la casa. Ord med la får nuestra. Ord med el får nuestro.'],['___ perro es simpático. (vår)','Nuestro','Vår hund är snäll.','','Hund heter el perro. Ord med el får nuestro. Ord med la får nuestra.'],['¿Dónde están ___ libros? (era)','vuestros','Var är era böcker?','','Böckerna är flera och heter los libros. Då blir det vuestros.'],['Ella vive con ___ familia. (sin)','su','Hon bor med sin familj.','','Sin heter su. Det är en familj, så det blir inget -s.'],
+      ['___ amigos son de Mora. (mina)','Mis','Mina kompisar är från Mora.','','Kompisarna är flera. Då får mi ett -s: mis.'],['¿___ madre trabaja hoy? (din)','Tu','Jobbar din mamma idag?','','Din heter tu, utan accent. Det är en mamma, så det blir inget -s.'],['___ primos viven en Suecia. (våra)','Nuestros','Våra kusiner bor i Sverige.','','Kusinerna är flera och heter los primos. Då blir det nuestros.'],['Mis padres y ___ perro están en casa. (deras)','su','Mina föräldrar och deras hund är hemma.','','Deras heter också su. Det är en hund, så det blir inget -s.',[5,1]]]},
  {id:'indef', pt:'Punkt 9–10', h:'Något, någon, inget, ingen', d:'indefinita pronomen',
   g:'B', m:['Något, någon, inget, ingen','Orden för något eller någon som man inte pekar ut, och deras <b>motsatser</b>. De kallas indefinita pronomen.','¿Quieres algo? No quiero nada.','Vill du ha något? Jag vill inte ha något.'],
   rule:{pts:[
@@ -693,9 +819,9 @@ const AREAS=[
     ['Framför el-ord',cell('algún libro','någon bok'),cell(R('ningún')+' libro','ingen bok')],
     ['Framför la-ord',cell('alguna chica','någon tjej'),cell(R('ninguna')+' chica','ingen tjej')],
     ['Flera',cell('algunos perros','några hundar'),cell('–','')]],
-  qs:[['¿Quieres ___? (något)','algo','Vill du ha något?','','En sak → algo'],['No quiero ___. (ingenting)','nada','Jag vill inte ha något.','','No före verbet, nada efter'],['¿Hay ___ en casa? (någon)','alguien','Är det någon hemma?','','En person → alguien'],['No hay ___ en casa. (ingen)','nadie','Det är ingen hemma.','','No före verbet, nadie efter'],
-      ['¿Tienes ___ libro? (någon)','algún','Har du någon bok?','','Libro är ett el-ord → algún'],['No tengo ___ libro. (ingen)','ningún','Jag har ingen bok.','','Libro är ett el-ord → ningún'],['Tengo ___ amigos en Mora. (några)','algunos','Jag har några kompisar i Mora.','','Flera → algunos'],['No veo ___ casa. (inget)','ninguna','Jag ser inget hus.','','Casa är ett la-ord → ninguna'],
-      ['No entiendo ___. (ingenting)','nada','Jag förstår ingenting.','','No före verbet, nada efter'],['¿___ quiere pizza? (någon)','Alguien','Vill någon ha pizza?','','En person → alguien'],['No ha venido ___. (ingen)','nadie','Ingen har kommit.','','No före verbet, nadie efter'],['¿Tienes ___ pregunta? (någon)','alguna','Har du någon fråga?','','Pregunta är ett la-ord → alguna']]},
+  qs:[['¿Quieres ___? (något)','algo','Vill du ha något?','','Något heter algo. Det används om saker.'],['No quiero ___. (ingenting)','nada','Jag vill inte ha något.','','Ingenting heter nada. No står före verbet och nada efter.'],['¿Hay ___ en casa? (någon)','alguien','Är det någon hemma?','','Någon heter alguien. Det används om personer.'],['No hay ___ en casa. (ingen)','nadie','Det är ingen hemma.','','Ingen heter nadie. No står före verbet och nadie efter.'],
+      ['¿Tienes ___ libro? (någon)','algún','Har du någon bok?','','Bok heter el libro. Ord med el får algún. Ord med la får alguna.'],['No tengo ___ libro. (ingen)','ningún','Jag har ingen bok.','','Bok heter el libro. Ord med el får ningún. Ord med la får ninguna.'],['Tengo ___ amigos en Mora. (några)','algunos','Jag har några kompisar i Mora.','','Kompisarna är flera. Då blir det algunos.'],['No veo ___ casa. (inget)','ninguna','Jag ser inget hus.','','Hus heter la casa. Ord med la får ninguna. Ord med el får ningún.'],
+      ['No entiendo ___. (ingenting)','nada','Jag förstår ingenting.','','Ingenting heter nada. No står före verbet och nada efter.'],['¿___ quiere pizza? (någon)','Alguien','Vill någon ha pizza?','','Någon heter alguien. Det används om personer.'],['No ha venido ___. (ingen)','nadie','Ingen har kommit.','','Ingen heter nadie. No står före verbet och nadie efter.'],['¿Tienes ___ pregunta? (någon)','alguna','Har du någon fråga?','','Fråga heter la pregunta. Ord med la får alguna. Ord med el får algún.']]},
  {id:'fraga', pt:'Punkt 11', h:'Frågeord', d:'var, när, hur, vem, varför',
   g:'B', m:['Frågeord – var, när, hur …','Orden som en fråga <b>börjar med</b>.','¿Dónde vives?','Var bor du?'],
   rule:{pts:[
@@ -739,9 +865,9 @@ const AREAS=[
     {g:'Mängd'},
     ['Hur mycket?',E('¿Cuánto?'),cell('¿Cuánto cuesta?','Hur mycket kostar det?')],
     ['Hur många?',E('¿Cuántos? ¿Cuántas?'),cell('¿Cuántos años tienes?','Hur gammal är du?')]],
-  qs:[['¿___ vives? (var)','Dónde','Var bor du?','','Var → dónde'],['¿___ te llamas? (hur)','Cómo','Vad heter du?','','Ordagrant: hur kallar du dig?'],['¿___ años tienes? (hur många)','Cuántos','Hur gammal är du?','','Años: flera, el-ord → cuántos'],['¿___ es tu cumpleaños? (när)','Cuándo','När fyller du år?','','När → cuándo'],
-      ['¿De ___ eres? (var)','dónde','Varifrån är du?','','De dónde = varifrån'],['¿___ haces en tu tiempo libre? (vad)','Qué','Vad gör du på fritiden?','','Vad → qué'],['¿___ es tu profesora? (vem)','Quién','Vem är din lärare?','','Vem → quién'],['¿___ estudias español? (varför)','Por qué','Varför läser du spanska?','','Två ord, med accent'],
-      ['¿___ vas mañana? (vart)','Adónde|A dónde','Vart ska du imorgon?','','Vart → adónde'],['¿___ es tu deporte favorito? (vilken)','Cuál','Vilken är din favoritsport?','','Vilken → cuál'],['¿___ hermanas tienes? (hur många)','Cuántas','Hur många systrar har du?','','Hermanas: flera, la-ord → cuántas'],['¿___ cuesta? (hur mycket)','Cuánto','Hur mycket kostar det?','','Hur mycket → cuánto']]}
+  qs:[['¿___ vives? (var)','Dónde','Var bor du?','','Var heter dónde. Alla frågeord har accent.'],['¿___ te llamas? (hur)','Cómo','Vad heter du?','','Hur heter cómo. Ordagrant frågar man: hur kallar du dig?'],['¿___ años tienes? (hur många)','Cuántos','Hur gammal är du?','','År heter los años. Ord med los får cuántos. Ord med las får cuántas.'],['¿___ es tu cumpleaños? (när)','Cuándo','När fyller du år?','','När heter cuándo.'],
+      ['¿De ___ eres? (var)','dónde','Varifrån är du?','','Varifrån är två ord: de dónde. Ordagrant betyder det från var.',[8,1]],['¿___ haces en tu tiempo libre? (vad)','Qué','Vad gör du på fritiden?','','Vad heter qué.'],['¿___ es tu profesora? (vem)','Quién','Vem är din lärare?','','Vem heter quién.'],['¿___ estudias español? (varför)','Por qué','Varför läser du spanska?','','Varför är två ord med accent: por qué. Svaret börjar med porque, som är ett ord utan accent.'],
+      ['¿___ vas mañana? (vart)','Adónde|A dónde','Vart ska du imorgon?','','Vart heter adónde. Det är dónde med ett a framför.'],['¿___ es tu deporte favorito? (vilken)','Cuál','Vilken är din favoritsport?','','Vilken heter cuál. Vilka heter cuáles.'],['¿___ hermanas tienes? (hur många)','Cuántas','Hur många systrar har du?','','Systrar heter las hermanas. Ord med las får cuántas. Ord med los får cuántos.'],['¿___ cuesta? (hur mycket)','Cuánto','Hur mycket kostar det?','','Hur mycket heter cuánto.']]}
 ];
 
 /* Glosor efter tema: bara ord ur bokens egna ordlistor (s. 6–17 och 24–29), ett ord per rad, högst tolv per tema.
@@ -772,6 +898,67 @@ const GLOS=[
 ];
 GLOS.forEach(t=>AREAS.push(Object.assign({g:'C', type:'glos', pt:'Punkt 12'}, t)));
 
+/* Del D: skriva om Spanien. Ett land, fyra delar, en mening för varje område (tolv områden).
+   Tabellen är själva texten, med svenskan under. Ingen film och ingen regelruta.
+   full = övningen är hela meningar (svenska → spanska), samma meningar som i tabellen.
+   all = alla meningar visas på en gång i övningen. doc = området ritas som ett arbetsblad (se .doc i stilmallen).
+   write = sista steget: en rad per område där stödorden redan står (w = [spanska, svenska]). Spanskan är dold från början.
+   Han skriver sin mening på raden, och raderna sätts ihop till en text. */
+AREAS.push(
+ {id:'spanien', pt:'Ny uppgift', h:'Skriv om Spanien', d:'fakta, natur, mat och kultur, tyck till',
+  g:'D', m:['Skriv om Spanien','Fyra delar: <b>fakta</b>, <b>natur och väder</b>, <b>mat och kultur</b>, <b>tyck till</b>. En mening för varje område.','España está en Europa.','Spanien ligger i Europa.'],
+  tlab:'Texten: läs den först',
+  head:['Området','Så skriver du'],
+  rows:[{g:'Del 1 · Fakta'},
+    ['Var landet ligger',cell('España '+R('está')+' en Europa.','Spanien ligger i Europa.')],
+    ['Huvudstad',cell('La capital '+B('es')+' Madrid.','Huvudstaden är Madrid.')],
+    ['Invånare',cell('España '+R('tiene')+' 50 millones de habitantes.','Spanien har 50 miljoner invånare.')],
+    ['Språk',cell('En España '+R('hablan')+' español.','I Spanien pratar man spanska.')],
+    ['Flagga',cell('La bandera '+B('es')+' roja y amarilla.','Flaggan är röd och gul.')],
+    {g:'Del 2 · Natur och väder'},
+    ['Väder',cell('En verano '+R('hace')+' calor.','På sommaren är det varmt.')],
+    ['Natur',cell('En España '+R('hay')+' muchas playas.','I Spanien finns det många stränder.')],
+    {g:'Del 3 · Mat och kultur'},
+    ['Mat',cell('Una comida típica '+B('es')+' la paella.','En typisk maträtt är paella.')],
+    ['Musik och dans',cell('El flamenco '+B('es')+' un baile famoso.','Flamenco är en känd dans.')],
+    ['Sport',cell('El deporte más popular '+B('es')+' el fútbol.','Den populäraste sporten är fotboll.')],
+    ['Städer',cell('Barcelona '+B('es')+' una ciudad muy bonita.','Barcelona är en mycket fin stad.')],
+    {g:'Del 4 · Tyck till'},
+    ['Dit vill jag',cell('Me '+R('gustaría')+' visitar Madrid.','Jag skulle vilja besöka Madrid.')]],
+  full:true, all:true, doc:true,
+  qs:[['___','España está en Europa.','Spanien ligger i Europa.','','Ligger heter está.',[1,1]],
+      ['___','La capital es Madrid.|La capital se llama Madrid.|La capital de España es Madrid.','Huvudstaden är Madrid.','','Är heter es.',[2,1]],
+      ['___','España tiene 50 millones de habitantes.|Tiene 50 millones de habitantes.','Spanien har 50 miljoner invånare.','','Har heter tiene. Efter millones kommer de.',[3,1]],
+      ['___','En España hablan español.|En España se habla español.','I Spanien pratar man spanska.','','Pratar heter hablan. Språk skrivs med liten bokstav.',[4,1]],
+      ['___','La bandera es roja y amarilla.|La bandera es amarilla y roja.','Flaggan är röd och gul.','','Flaggan heter la bandera. Färgerna slutar på -a, eftersom bandera är ett la-ord.',[5,1]],
+      ['___','En verano hace calor.|Hace calor en verano.','På sommaren är det varmt.','','Det är varmt heter hace calor.',[7,1]],
+      ['___','En España hay muchas playas.|Hay muchas playas en España.','I Spanien finns det många stränder.','','Det finns heter hay. Många stränder heter muchas playas.',[8,1]],
+      ['___','Una comida típica es la paella.|La paella es una comida típica.','En typisk maträtt är paella.','','Maträtt heter comida. Typisk heter típica, med accent.',[10,1]],
+      ['___','El flamenco es un baile famoso.','Flamenco är en känd dans.','','Dans heter baile. Känd heter famoso.',[11,1]],
+      ['___','El deporte más popular es el fútbol.|El fútbol es el deporte más popular.','Den populäraste sporten är fotboll.','','Populärast heter más popular. Fútbol har accent på u.',[12,1]],
+      ['___','Barcelona es una ciudad muy bonita.','Barcelona är en mycket fin stad.','','Stad heter ciudad. Mycket fin heter muy bonita.',[13,1]],
+      ['___','Me gustaría visitar Madrid.','Jag skulle vilja besöka Madrid.','','Jag skulle vilja heter me gustaría. Besöka heter visitar.',[15,1]]],
+  write:{
+    task:'Skriv din egen text om Spanien, en mening på varje rad. Stödorden står på svenska. Tryck på ett ord om du vill se det på spanska. Tryck en gång till så hamnar det på raden.',
+    parts:[
+      {t:'Del 1 · Fakta', rows:[
+        {k:'Var landet ligger', w:[['España','Spanien'],['está','ligger'],['en Europa','i Europa'],['en el sur de Europa','i södra Europa']]},
+        {k:'Huvudstad', w:[['La capital','Huvudstaden'],['es','är'],['Madrid','Madrid']]},
+        {k:'Invånare', w:[['España','Spanien'],['tiene','har'],['50 millones','50 miljoner'],['de habitantes','invånare']]},
+        {k:'Språk', w:[['En España','I Spanien'],['hablan','pratar man'],['español','spanska']]},
+        {k:'Flagga', w:[['La bandera','Flaggan'],['es','är'],['roja','röd'],['y','och'],['amarilla','gul']]}]},
+      {t:'Del 2 · Natur och väder', rows:[
+        {k:'Väder', w:[['En verano','På sommaren'],['En invierno','På vintern'],['hace calor','är det varmt'],['hace frío','är det kallt']]},
+        {k:'Natur', w:[['En España','I Spanien'],['hay','finns det'],['muchas playas','många stränder'],['montañas','berg'],['islas','öar']]}]},
+      {t:'Del 3 · Mat och kultur', rows:[
+        {k:'Mat', w:[['Una comida típica','En typisk maträtt'],['es','är'],['la paella','paella'],['la tortilla','spansk omelett']]},
+        {k:'Musik och dans', w:[['El flamenco','Flamenco'],['es','är'],['un baile','en dans'],['famoso','känd']]},
+        {k:'Sport', w:[['El deporte','Sporten'],['más popular','populärast'],['es','är'],['el fútbol','fotboll']]},
+        {k:'Städer', w:[['Barcelona','Barcelona'],['Sevilla','Sevilla'],['es','är'],['una ciudad','en stad'],['muy bonita','mycket fin']]}]},
+      {t:'Del 4 · Tyck till', rows:[
+        {k:'Dit vill jag', w:[['Me gustaría','Jag skulle vilja'],['visitar','besöka'],['Madrid','Madrid'],['Barcelona','Barcelona'],['porque','därför att']]}]}]}}
+);
+
 /* film: en mening, en del ringas in i taget */
 let fScene=0, fStep=-1, fTimer=null, fData=null;
 function fStop(){ if(fTimer){clearInterval(fTimer);fTimer=null;} $('#fPlay').textContent='▶ Spela upp'; }
@@ -800,7 +987,8 @@ $('#fPrev').addEventListener('click',()=>{ fStop(); fBack(); });
 const GROUPS=[
  {k:'A', t:'Verben', pt:'Punkt 1–6 på lärarens lista', how:'Varje område har fyra steg: titta på filmen, läs regeln, lär dig tabellen, öva.'},
  {k:'B', t:'Pronomen och frågeord', pt:'Punkt 7–11 på lärarens lista', how:'Samma fyra steg som i del A.'},
- {k:'C', t:'Glosor efter tema', pt:'Punkt 12 · bokens ord från texterna s. 6–17 och 24–29', how:'Läs listan först. Testa dig sedan med vändbara kort.'}];
+ {k:'C', t:'Glosor efter tema', pt:'Punkt 12 · bokens ord från texterna s. 6–17 och 24–29', how:'Läs listan först. Testa dig sedan med vändbara kort.'},
+ {k:'D', t:'Skriva om Spanien', pt:'Ny uppgift', how:'Läs texten, öva på meningarna och skriv sedan din egen text med stödord.'}];
 const CODE={};
 GROUPS.forEach(g=>AREAS.filter(a=>a.g===g.k).forEach((a,i)=>{CODE[a.id]=g.k+(i+1);}));
 
@@ -845,36 +1033,126 @@ $('#resetBtn').addEventListener('click',()=>{
 let cur=-1, setNo=0, showSv=true, lastInput=null;
 const strip=x=>x.trim().toLowerCase().replace(/\s+/g,' ');
 const noAcc=x=>strip(x).normalize('NFD').replace(/[̀-ͯ]/g,'');
+/* hela meningar jämförs utan skiljetecken och stor bokstav */
+const bare=x=>strip(x.replace(/[.,;:!?¡¿]/g,' '));
+const cmp=x=>AREAS[cur].full?bare(x):strip(x);
+const cmpNoAcc=x=>noAcc(AREAS[cur].full?bare(x):x);
+function closest(alts,v){ const have=bare(v).split(' '); let best=alts[0], n=-1; alts.forEach(x=>{const k=bare(x).split(' ').filter(w=>have.includes(w)).length; if(k>n){n=k;best=x;}}); return best; }
 const VSV={hablar:'prata',comer:'äta',vivir:'bo',estudiar:'plugga',beber:'dricka',escribir:'skriva',entrenar:'träna',escuchar:'lyssna',trabajar:'jobba',leer:'läsa',correr:'springa',hacer:'göra',ver:'se',jugar:'spela',ir:'åka',cocinar:'laga mat',dormir:'sova',esquiar:'åka skidor',viajar:'resa'};
 const MODEL={ar:'hablar',er:'comer',ir:'vivir'};
-function prep(q,areaId){
-  let text=q[0], why=q[4]||'';
-  const m=text.match(/\(([^)]+)\)/);
-  if(m){ const inf=m[1];
-    text=text.replace(m[0],'<span class="inf">('+inf+(VSV[inf]?' = '+VSV[inf]:'')+')</span>');
-    if(!why && areaId==='nutid' && inf!==MODEL[inf.slice(-2)]) why=inf+' slutar på -'+inf.slice(-2)+' och böjs som '+MODEL[inf.slice(-2)]; }
-  return {text,why};
+function prep(q){
+  const m=q[0].match(/\(([^)]+)\)/);
+  return m?q[0].replace(m[0],'<span class="inf">('+m[1]+(VSV[m[1]]?' = '+VSV[m[1]]:'')+')</span>'):q[0];
 }
+
+/* förklaringen efter ett svar: varför det blir så (why), var i områdets tabell svaret står (cell)
+   och raden som visas under meningen (mini). Verbområdena räknar ut förklaringen ur svaret.
+   I del B står den i frågan: q[4] = varför, q[5] = [rad, kolumn] när svaret finns på flera ställen. */
+const WHO=['Det är jag (yo)','Det är du (tú)','Det handlar om en annan person eller sak (han, hon, den)','Det är vi (nosotros)','Det är ni (vosotros)','Det handlar om flera andra (de)'];
+const PERS=['jag','du','han, hon och den','vi','ni','de'];
+const VERBS={tener:TENER,ser:SER,estar:ESTAR};
+const SIGSV={'mañana':'imorgon','ahora':'nu','este verano':'i sommar','siempre':'alltid','esta noche':'ikväll','ya':'redan','todos los días':'varje dag','en este momento':'just nu','este fin de semana':'i helgen','a veces':'ibland','últimamente':'på sistone'};
+const TENSE=[
+  ['Brukar','nutid','siempre · todos los días · a veces','visar att det är något man brukar göra. Då är det nutid'],
+  ['Ska','ir + a + grundform','mañana · esta noche · este fin de semana','visar att det inte har hänt än. Då är det ir + a + grundform'],
+  ['Har','haber + -ado / -ido','ya · este verano · últimamente','visar att det redan har hänt. Då är det haber + -ado eller -ido'],
+  ['Just nu','estar + -ando / -iendo','ahora · en este momento','visar att det händer just nu. Då är det estar + -ando eller -iendo']];
+const CELL={
+  pron:{'yo':[1,1],'tú':[2,1],'él':[3,1],'ella':[4,1],'usted':[5,1],'nosotros':[7,1],'vosotros':[8,1],'ellos':[9,1],'ellas':[9,1]},
+  poss:{'mi':[0,1],'mis':[0,2],'tu':[1,1],'tus':[1,2],'su':[2,1],'sus':[2,2],'nuestro':[3,1],'nuestra':[3,1],'nuestros':[3,2],'nuestras':[3,2],'vuestro':[4,1],'vuestra':[4,1],'vuestros':[4,2],'vuestras':[4,2]},
+  indef:{'algo':[0,1],'nada':[0,2],'alguien':[1,1],'nadie':[1,2],'algún':[2,1],'ningún':[2,2],'alguna':[3,1],'ninguna':[3,2],'algunos':[4,1]},
+  fraga:{'quién':[1,1],'qué':[2,1],'cuál':[3,1],'dónde':[6,1],'adónde':[7,1],'cuándo':[10,1],'cómo':[11,1],'por qué':[12,1],'cuánto':[14,1],'cuántos':[15,1],'cuántas':[15,1]}};
+function explain(a,q){
+  const lo=q[1].split('|')[0].toLowerCase(), w=lo.split(' '), m=q[0].match(/\(([a-z]+)\)/), inf=m&&VSV[m[1]]?m[1]:'', c=inf.slice(-2), st=inf.slice(0,-2), Inf=inf?inf[0].toUpperCase()+inf.slice(1):'';
+  let why=q[4]||'', cell=q[5]||null, mini=null, i;
+  switch(a.id){
+    case 'tener': case 'ser': case 'estar':
+      i=VERBS[a.id].indexOf(lo); why=WHO[i]+'. Då blir '+a.id+' '+lo+'.'+(why?' '+why:''); cell=[i,1]; break;
+    case 'valj': { const ser=q[3]==='b'; i=(ser?SER:ESTAR).indexOf(lo);
+      why='Det handlar om '+why.split(' – ')[1]+'. Det gäller '+(ser?'alltid':'just nu')+', så det är '+(ser?'ser':'estar')+'. Formen för '+PERS[i]+' är '+lo+'.';
+      mini={label:'Jämför ser och estar', head:['Vem','Ser · alltid','Estar · just nu'], rows:[[who(i),cell2(B(SER[i]),P[i][1]+' är'),cell2(R(ESTAR[i]),P[i][1]+' är')]], ring:[0,ser?1:2]}; break; }
+    case 'nutid': { const end=lo.slice(st.length); i=END[c].indexOf(end);
+      why=WHO[i]+'. '+Inf+' slutar på -'+c+'. Ta bort -'+c+' och sätt på -'+end+': '+lo+'.'+(inf!==MODEL[c]?' Det böjs som '+MODEL[c]+'.':''); cell=[i,{ar:1,er:2,ir:3}[c]]; break; }
+    case 'ira':
+      i=IR.indexOf(w[0]); why=WHO[i]+'. Då blir ir '+w[0]+'. Sedan kommer a och verbet i grundform.'; cell=[i,1]; break;
+    case 'perfekt': { i=HABER.indexOf(w[0]); const e=c==='ar'?'ado':'ido';
+      why=WHO[i]+'. Då blir haber '+w[0]+'. '+(w[1]===st+e?Inf+' slutar på -'+c+' och får -'+e+': '+w[1]+'.':why); cell=[i,1]; break; }
+    case 'pagaende': { i=ESTAR.indexOf(w[0]); const e=c==='ar'?'ando':'iendo';
+      why=WHO[i]+'. Då blir estar '+w[0]+'. '+(w[1]===st+e?Inf+' slutar på -'+c+' och får -'+e+': '+w[1]+'.':why); cell=[i,1]; break; }
+    case 'blandat': { const t=w[1]==='a'&&IR.includes(w[0])?1:w.length===2&&HABER.includes(w[0])?2:w.length===2&&ESTAR.includes(w[0])?3:0, sig=why.split(' = ')[0];
+      why=sig+' ('+SIGSV[sig.toLowerCase()]+') '+TENSE[t][3]+': '+lo+'.';
+      mini={label:'Signalordet visar tiden', head:['När','Så bygger du'], rows:TENSE.map(x=>['<b>'+x[0]+'</b>',cell2(x[1],x[2])]), row:t}; break; }
+    default: cell=cell||(CELL[a.id]||{})[lo]||null;
+  }
+  if(!mini&&cell&&a.rows&&!a.full) mini={label:'Så står det i tabellen', head:a.head, rows:[a.rows[cell[0]]], ring:[0,cell[1]]};
+  return {why,cell,mini};
+}
+const cell2=cell;
+function miniHtml(m){
+  return '<div class="mini"><span class="kicker">'+m.label+'</span><div class="tw"><table><thead><tr>'+m.head.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+m.rows.map((r,ri)=>'<tr'+(m.row===ri?' class="ringrow"':'')+'>'+r.map((x,k)=>'<td class="'+(k===0?'who':'f')+(m.ring&&m.ring[0]===ri&&m.ring[1]===k?' ring':'')+'">'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table></div></div>';
+}
+/* rätt svar ringas in i meningen. Vid fel stryks det han skrev och rätt svar ställs bredvid.
+   I hela meningar får orden som saknas eller är fel ett gult streck. */
+function feedback(row,kind,right){
+  const a=AREAS[cur], ex=explain(a,a.qs[+row.dataset.i]), inp=$('input',row);
+  $$('.ans',row).forEach(x=>x.remove()); inp.classList.remove('ring');
+  row.classList.remove('ok','almost','no','shown'); row.classList.add(kind);
+  let head;
+  if(kind==='ok'){ head='Rätt!'; inp.classList.add('ring'); }
+  else if(kind==='shown'){ head=a.full?'Så ska det stå.':'Rätt svar: <b>'+right+'</b>'; inp.classList.add('ring'); }
+  else if(a.full){ const have=bare(inp.value).split(' ');
+    head=kind==='almost'?'Nästan. Orden med gult streck ska ha accent.':'Inte rätt. Orden med gult streck saknas eller är fel.';
+    inp.closest('.s').insertAdjacentHTML('afterend','<span class="ans full">'+right.split(' ').map(w=>have.includes(bare(w))?w:Y(w)).join(' ')+'</span>'); }
+  else { head=(kind==='almost'?'Nästan. Tänk på accenten. ':'Inte rätt. ')+'Rätt svar: <b>'+right+'</b>'; inp.insertAdjacentHTML('afterend','<span class="ans">'+right+'</span>'); }
+  $('.fb',row).innerHTML='<span class="vd">'+head+'</span><span class="why"><b>Varför?</b> '+ex.why+'</span>'+(ex.mini?miniHtml(ex.mini):'')+(a.full?'<button class="pill resetb" type="button">Nollställ</button>':'');
+}
+function clearRow(row){
+  row.classList.remove('ok','almost','no','shown','act'); delete row.dataset.fac;
+  $$('.ans',row).forEach(x=>x.remove()); $('input',row).classList.remove('ring'); $('.fb',row).innerHTML='';
+}
+/* ringen i områdets tabell följer den mening han senast svarade på eller tryckte på */
+function setActive(row){
+  $$('#aTable .ring').forEach(x=>x.classList.remove('ring')); $$('#aQs .q.act').forEach(x=>x.classList.remove('act'));
+  const a=AREAS[cur]; if(!row||!a.rows) return;
+  const ex=explain(a,a.qs[+row.dataset.i]), tr=ex.cell&&$$('#aTable tbody tr')[ex.cell[0]], td=tr&&tr.children[ex.cell[1]];
+  if(td){ td.classList.add('ring'); row.classList.add('act'); }
+}
+/* nollställ en fråga: svaret, omdömet, ringen och ledtråden tas bort. Framstegen på startsidan rörs inte. */
+function resetRow(row){
+  const inp=$('input',row), was=row.classList.contains('act'), hb=$('.hintb',row), h=$('.hint',row);
+  inp.value=''; clearRow(row); if(was) setActive(null);
+  if(hb&&h){ h.hidden=true; hb.setAttribute('aria-expanded','false'); hb.textContent='Visa ledtråd'; }
+}
+const answered=row=>['ok','almost','no','shown'].some(k=>row.classList.contains(k));
 function checkRow(row){
-  const inp=$('input',row), alts=inp.dataset.a.split('|'), why=row.dataset.why, fb=$('.fb',row), v=inp.value;
-  row.classList.remove('ok','almost','no','shown');
-  if(!strip(v)) { fb.textContent=''; return null; }
-  if(alts.some(x=>strip(x)===strip(v))){ row.classList.add('ok'); fb.innerHTML='Rätt!'+(why?' '+why:''); if(!row.dataset.fac){ mark(AREAS[cur].id,+row.dataset.i); drawStatus(); } return true; }
-  const near=alts.find(x=>noAcc(x)===noAcc(v));
-  if(near){ row.classList.add('almost'); fb.innerHTML='Nästan – tänk på accenten: <b>'+near+'</b>'; return false; }
-  row.classList.add('no'); fb.innerHTML='Rätt svar: <b>'+alts[0]+'</b>'+(why?' · '+why:''); return false;
+  const inp=$('input',row), alts=inp.dataset.a.split('|'), v=inp.value;
+  if(!strip(v)){ clearRow(row); return null; }
+  if(alts.some(x=>cmp(x)===cmp(v))){ feedback(row,'ok'); if(!row.dataset.fac){ mark(AREAS[cur].id,+row.dataset.i); drawStatus(); } return true; }
+  const near=alts.find(x=>cmpNoAcc(x)===cmpNoAcc(v));
+  feedback(row,near?'almost':'no',near||closest(alts,v)); return false;
 }
+/* fyra meningar åt gången, eller alla på en gång (a.all). Då får övningen samma delrubriker som tabellen. */
+const perSet=a=>a.all?a.qs.length:4;
 function renderQs(){
-  const a=AREAS[cur], sets=Math.ceil(a.qs.length/4), part=a.qs.slice(setNo*4,setNo*4+4);
-  $('#aQs').innerHTML=part.map((q,k)=>{const pq=prep(q,a.id), first=q[1].split('|')[0];return '<div class="q" data-i="'+(setNo*4+k)+'" data-why="'+pq.why+'"><span class="s">'+pq.text.replace('___','<input type="text" id="q'+k+'" class="'+(q[3]==='b'?'b':'')+'" data-a="'+q[1]+'" size="'+Math.max(6,first.length+2)+'" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Skriv det som saknas">')+'</span><span class="sv">'+q[2]+'</span><span class="fb"></span></div>';}).join('');
+  const a=AREAS[cur], per=perSet(a), sets=Math.ceil(a.qs.length/per), part=a.qs.slice(setNo*per,setNo*per+per);
+  setActive(null);
+  $('#aQs').innerHTML=part.map((q,k)=>{const first=q[1].split('|')[0], i=setNo*per+k, gr=a.all&&a.rows&&q[5]?a.rows[q[5][0]-1]:null, gh=gr&&gr.g?'<div class="qg">'+gr.g+'</div>':'';
+    const inp=cls=>'<input type="text" id="q'+k+'" class="'+cls+'" data-a="'+q[1]+'"'+(a.full?'':' size="'+Math.max(6,first.length+2)+'"')+' autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="'+(a.full?'Skriv meningen på spanska':'Skriv det som saknas')+'">';
+    return gh+(a.full
+      ?'<div class="q full" data-i="'+i+'"><span class="ask">'+q[2]+'</span><span class="s">'+inp('wide')+'</span><button class="pill hintb" type="button" aria-expanded="false">Visa ledtråd</button><div class="hint" hidden></div><div class="fb"></div></div>'
+      :'<div class="q" data-i="'+i+'"><span class="s">'+prep(q).replace('___',inp(q[3]==='b'?'b':''))+'</span><span class="sv">'+q[2]+'</span><div class="fb"></div></div>');}).join('');
   const rows=$$('#aQs .q');
   rows.forEach((row,k)=>{ const inp=$('input',row);
     inp.addEventListener('focus',()=>{lastInput=inp;});
-    inp.addEventListener('input',()=>{row.classList.remove('ok','almost','no','shown');delete row.dataset.fac;});
-    inp.addEventListener('keydown',e=>{ if(e.key==='Enter'){ e.preventDefault(); checkRow(row); const nx=rows[k+1]; if(nx) $('input',nx).focus(); } });
+    inp.addEventListener('input',()=>{const was=row.classList.contains('act');clearRow(row);if(was)setActive(null);});
+    inp.addEventListener('keydown',e=>{ if(e.key==='Enter'){ e.preventDefault(); if(checkRow(row)!==null) setActive(row); const nx=rows[k+1]; if(nx) $('input',nx).focus(); } });
+    row.addEventListener('click',e=>{ if(e.target!==inp&&answered(row)) setActive(row); });
+    const hb=$('.hintb',row);
+    if(hb) hb.addEventListener('click',()=>{ const h=$('.hint',row), on=h.hidden, ex=explain(a,a.qs[+row.dataset.i]);
+      h.hidden=!on; hb.setAttribute('aria-expanded',on?'true':'false'); hb.textContent=on?'Dölj ledtråd':'Visa ledtråd'; if(on) h.innerHTML=a.full?'<span class="why">'+ex.why+'</span>':ex.mini?miniHtml(ex.mini):''; });
   });
   lastInput=null;
-  $('#moreBtn').textContent='Nya meningar ('+(setNo+1)+'/'+sets+')';
+  $('#moreBtn').hidden=sets<2; $('#clearBtn').hidden=!a.all; $('#moreBtn').textContent='Nya meningar ('+(setNo+1)+'/'+sets+')';
 }
 function applySv(){ $('#aQs').classList.toggle('sv',showSv); $('#svBtn').setAttribute('aria-pressed',showSv?'true':'false'); $('#svBtn').textContent=showSv?'Dölj svenska':'Visa svenska'; }
 
@@ -887,7 +1165,7 @@ function setPill(b,on,txt){ b.setAttribute('aria-pressed',on?'true':'false'); if
 /* tabellen i ett område */
 function drawTable(a){
   const n=a.head.length;
-  $('#aTable').innerHTML='<table><thead><tr>'+a.head.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+a.rows.map(r=>r.g?'<tr class="sub"><th colspan="'+n+'">'+r.g+'</th></tr>':'<tr>'+r.map((c,k)=>'<td class="'+(k===0?'who':'f')+'">'+c+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+  $('#aTable').innerHTML='<table><thead><tr>'+a.head.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+a.rows.map(r=>r.g?'<tr class="sub"><th colspan="'+n+'">'+r.g+'</th></tr>':'<tr>'+r.map((c,k)=>'<td class="'+(k===0?'who':'f')+'">'+(a.doc&&k?'<div class="pair">'+c+'</div>':c)+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
   $$('#aTable td.f').forEach(c=>c.addEventListener('click',()=>{if($('#aTable').classList.contains('hide'))c.classList.toggle('show');}));
 }
 
@@ -910,17 +1188,64 @@ function drawTense(){
 
 /* område med film, regel, tabell och övning */
 function showStd(a){
-  const hasT=!!(a.rows||a.tense);
-  fInit(a.film);
-  $('#aRule').innerHTML=ruleHtml(a.rule,'Steg 2 · '+(a.rule.k||'Regeln'));
+  const hasT=!!(a.rows||a.tense), left=!!(a.film||a.rule); let n=a.film?1:0;   // stegen numreras efter vad området har
+  $('#film').hidden=!a.film; if(a.film) fInit(a.film);
+  $('#leftCard').hidden=!left; $('#vStd').classList.toggle('solo',!left);
+  $('#aRule').hidden=!a.rule; if(a.rule) $('#aRule').innerHTML=ruleHtml(a.rule,'Steg '+(++n)+' · '+(a.rule.k||'Regeln'));
   $('#aTableSide').hidden=!hasT; $('#aCols').classList.toggle('one',!hasT);
   $('#twSel').hidden=!a.tense; $('#hideBtn').hidden=!!a.tense;
-  $('#tLab').textContent=a.tense?'Steg 3 · Byt vem och verb':'Steg 3 · Lär dig tabellen';
-  $('#qLab').textContent='Steg '+(hasT?4:3)+' · Öva: skriv det som saknas';
+  if(hasT) $('#tLab').textContent='Steg '+(++n)+' · '+(a.tense?'Byt vem och verb':a.tlab||'Lär dig tabellen');
+  $('#qLab').textContent='Steg '+(++n)+(a.full?' · Öva: skriv meningen på spanska':' · Öva: skriv det som saknas');
+  if(a.write) $('#wLab').textContent='Steg '+(++n)+' · Skriv din egen text';
+  $('#svBtn').hidden=!!a.full;
   $('#aTable').classList.remove('hide'); setPill($('#hideBtn'),false,'Dölj spanskan');
   if(a.tense){ twW=0; twV=0; drawTense(); } else if(a.rows) drawTable(a);
   renderQs(); applySv();
 }
+
+/* skriv själv: en rad per område med stödorden på plats. Spanskan på stödorden är dold från början:
+   ett tryck visar spanskan på det ordet, nästa tryck lägger det på raden. Knappen visar eller döljer alla.
+   Raderna sätts ihop till en text. Det han skrivit sparas i webbläsaren på den här enheten. */
+const WKEY='spanskaprovet-3dec-spanien-rader';
+let wVals=[], wLast=null;
+function wOut(){
+  const done=wVals.map(v=>v.trim()).filter(Boolean), o=$('#wOut');
+  o.textContent=done.join(' ')||'Texten byggs upp här när du skriver på raderna.'; o.classList.toggle('empty',!done.length);
+  $('#wCount').textContent=done.length+' av '+wVals.length+' rader skrivna';
+}
+function wSave(){ try{ localStorage.setItem(WKEY,JSON.stringify(wVals)); }catch(e){} wOut(); }
+function wInsert(inp,x){
+  if(!inp) return;
+  const end=inp.value.length, on=document.activeElement===inp, st=on?(inp.selectionStart??end):end, en=on?(inp.selectionEnd??st):end;
+  const pre=inp.value.slice(0,st), add=(pre&&!/\s$/.test(pre)&&x.length>1?' ':'')+x;
+  inp.value=pre+add+inp.value.slice(en); inp.focus(); inp.setSelectionRange(st+add.length,st+add.length);
+  wVals[+inp.dataset.k]=inp.value; wSave();
+}
+function wHide(on){ setPill($('#wHide'),on,on?'Visa spanskan':'Dölj spanskan'); $('#wRows').classList.toggle('hide',on); $$('#wRows .bank button.show').forEach(b=>b.classList.remove('show')); }
+function showWrite(a){
+  const w=a.write; let k=0;
+  $('#wTask').textContent=w.task;
+  $('#wRows').innerHTML=w.parts.map(p=>'<span class="kicker wpart">'+p.t+'</span>'+p.rows.map(r=>{const i=k++;
+    return '<div class="wrow"><label class="wk" for="w'+i+'">'+r.k+'</label><div class="bank">'+r.w.map(x=>'<button type="button" data-k="'+i+'" data-w="'+x[0]+'"'+(x[0]!==x[1]?' data-h':'')+'><b>'+x[0]+'</b>'+(x[0]!==x[1]?'<small>'+x[1]+'</small>':'')+'</button>').join('')+'</div><input type="text" class="winp" id="w'+i+'" data-k="'+i+'" autocomplete="off" autocapitalize="sentences" autocorrect="off" spellcheck="false" aria-label="'+r.k+': skriv din mening"></div>';}).join('')).join('');
+  wVals=Array(k).fill('');
+  try{ const saved=JSON.parse(localStorage.getItem(WKEY)||'[]'); if(Array.isArray(saved)) saved.forEach((v,i)=>{ if(i<k&&typeof v==='string') wVals[i]=v; }); }catch(e){}
+  $$('#wRows .winp').forEach(inp=>{ inp.value=wVals[+inp.dataset.k];
+    inp.addEventListener('focus',()=>{wLast=inp;});
+    inp.addEventListener('input',()=>{wVals[+inp.dataset.k]=inp.value;wSave();}); });
+  $$('#wRows .bank button').forEach(b=>{ b.addEventListener('mousedown',e=>e.preventDefault()); b.addEventListener('click',()=>{
+    if($('#wRows').classList.contains('hide')&&b.hasAttribute('data-h')&&!b.classList.contains('show')){ b.classList.add('show'); return; }
+    wInsert($('#w'+b.dataset.k),b.dataset.w); }); });
+  wLast=null; wHide(true); wOut();
+}
+$$('#wKeys button').forEach(b=>{b.addEventListener('mousedown',e=>e.preventDefault());b.addEventListener('click',()=>wInsert(wLast||$('#wRows .winp'),b.textContent));});
+$('#wCopy').addEventListener('click',()=>{
+  const b=$('#wCopy'), t=wVals.map(v=>v.trim()).filter(Boolean).join(' ');
+  const done=msg=>{ b.textContent=msg; setTimeout(()=>{b.textContent='Kopiera texten';},2500); };
+  if(!t){ done('Skriv något först'); return; }
+  try{ navigator.clipboard.writeText(t).then(()=>done('Kopierat'),()=>done('Gick inte, markera texten själv')); }catch(e){ done('Gick inte, markera texten själv'); }
+});
+$('#wHide').addEventListener('click',()=>wHide($('#wHide').getAttribute('aria-pressed')!=='true'));
+$('#newBtn').addEventListener('click',()=>go('spanien'));
 
 /* de fem verben på en sida */
 const FIVE=[
@@ -982,13 +1307,14 @@ $('#gDir').addEventListener('click',()=>{gSvFirst=!gSvFirst;gStart();});
 /* visa ett område, startsidan och länkar med #namn */
 function show(i){
   cur=i; setNo=0; const a=AREAS[i], type=a.type||'std';
-  $('#start').hidden=true; $('#area').hidden=false;
+  $('#start').hidden=true; $('#area').hidden=false; $('#area').classList.toggle('doc',!!a.doc);
   if(type==='ref') mark(a.id,0);
   drawStatus();
   $('#aTitle').textContent=a.h+' – '+a.d;
   $('#vStd').hidden=type!=='std'; $('#vRef').hidden=type!=='ref'; $('#vGlos').hidden=type!=='glos';
   fStop();
   if(type==='std') showStd(a); else if(type==='ref') showRef(a); else showGlos(a);
+  $('#vWrite').hidden=!(type==='std'&&a.write); if(type==='std'&&a.write) showWrite(a);
   $('#prevArea').style.visibility=i===0?'hidden':'visible';
   $('#nextArea').textContent=i===AREAS.length-1?'Till startsidan':'Nästa område →';
   window.scrollTo({top:0});
@@ -998,10 +1324,12 @@ function route(){const id=location.hash.slice(1), i=AREAS.findIndex(a=>a.id===id
 function go(id){ try{ if(id) location.hash=id; else history.replaceState(null,'',location.pathname+location.search); }catch(e){} const i=AREAS.findIndex(a=>a.id===id); if(i>=0) show(i); else home(); }
 $('#hideBtn').addEventListener('click',()=>{const b=$('#hideBtn'),on=b.getAttribute('aria-pressed')!=='true';setPill(b,on,on?'Visa spanskan':'Dölj spanskan');$('#aTable').classList.toggle('hide',on);$$('#aTable td.f.show').forEach(c=>c.classList.remove('show'));});
 $('#svBtn').addEventListener('click',()=>{showSv=!showSv;applySv();});
-$('#checkBtn').addEventListener('click',()=>$$('#aQs .q').forEach(checkRow));
-$('#factBtn').addEventListener('click',()=>$$('#aQs .q').forEach(row=>{const inp=$('input',row);inp.value=inp.dataset.a.split('|')[0];row.dataset.fac='1';row.classList.remove('ok','almost','no');row.classList.add('shown');$('.fb',row).textContent=row.dataset.why||'';}));
-$$('#keys button').forEach(k=>{k.addEventListener('mousedown',e=>e.preventDefault());k.addEventListener('click',()=>{const inp=lastInput||$('#aQs input');if(!inp)return;const st=inp.selectionStart??inp.value.length,en=inp.selectionEnd??st;inp.value=inp.value.slice(0,st)+k.textContent+inp.value.slice(en);inp.focus();inp.setSelectionRange(st+1,st+1);inp.closest('.q').classList.remove('ok','almost','no','shown');});});
-$('#moreBtn').addEventListener('click',()=>{setNo=(setNo+1)%Math.ceil(AREAS[cur].qs.length/4);renderQs();applySv();});
+$('#checkBtn').addEventListener('click',()=>{const rows=$$('#aQs .q');rows.forEach(checkRow);setActive(rows.find(r=>r.classList.contains('no')||r.classList.contains('almost'))||rows.find(answered)||null);});
+$('#factBtn').addEventListener('click',()=>{const rows=$$('#aQs .q');rows.forEach(row=>{const inp=$('input',row),ans=inp.dataset.a.split('|')[0];inp.value=ans;row.dataset.fac='1';feedback(row,'shown',ans);});setActive(rows[0]||null);});
+$$('#keys button').forEach(k=>{k.addEventListener('mousedown',e=>e.preventDefault());k.addEventListener('click',()=>{const inp=lastInput||$('#aQs input');if(!inp)return;const st=inp.selectionStart??inp.value.length,en=inp.selectionEnd??st;inp.value=inp.value.slice(0,st)+k.textContent+inp.value.slice(en);inp.focus();inp.setSelectionRange(st+1,st+1);const row=inp.closest('.q'),was=row.classList.contains('act');clearRow(row);if(was)setActive(null);});});
+$('#aQs').addEventListener('click',e=>{ const b=e.target.closest('.resetb'); if(!b) return; const row=b.closest('.q'); resetRow(row); $('input',row).focus(); });
+$('#clearBtn').addEventListener('click',()=>{ $$('#aQs .q').forEach(resetRow); lastInput=null; });
+$('#moreBtn').addEventListener('click',()=>{setNo=(setNo+1)%Math.ceil(AREAS[cur].qs.length/perSet(AREAS[cur]));renderQs();applySv();});
 $('#backBtn').addEventListener('click',()=>go(''));
 $('#prevArea').addEventListener('click',()=>{if(cur>0)go(AREAS[cur-1].id);});
 $('#nextArea').addEventListener('click',()=>{if(cur<AREAS.length-1)go(AREAS[cur+1].id);else go('');});

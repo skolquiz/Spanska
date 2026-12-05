@@ -5,7 +5,7 @@ Interaktiva övningar i spanska, en mapp per vecka. Öppna `index.html` för att
 | Vecka | Moment | Mapp |
 | --- | --- | --- |
 | 45 | Pågående form: böja ESTAR och välja rätt ändelse (-ando / -iendo) | `v45-pagaende-form/` |
-| 49 | Spanskaprovet 3 december: verben, pronomen, frågeord och glosor efter tema | `v49-prov-3-december/` |
+| 49 | Spanskaprovet 3 december: verben, pronomen, frågeord och glosor efter tema. Ny del: skriv om Spanien | `v49-prov-3-december/` |
 
 ## Dela som webbsida
 
