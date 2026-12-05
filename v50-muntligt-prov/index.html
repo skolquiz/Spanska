@@ -1,0 +1,370 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Jons spanskaträning</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&display=swap">
+<style>
+/* Layout: tre flikar. Del 1 och 2 är listor att visa och dölja, del 3 är samtalskort. */
+:root{
+  --bg:#eef2f6; --surface:#ffffff; --fg:#18202c; --muted:#566173; --line:#d3dae4;
+  --red:#c8102e; --red-ink:#ffffff; --yellow:#f2c200; --yellow-ink:#2a2000; --blue:#1f5fbf; --blue-ink:#ffffff;
+  --focus:#1f5fbf; --ok:#1d6b3a; --ok-bg:#dcf1e3; --bad:#9b1c1c; --bad-bg:#f8dede; --tip:#fff4c2;
+  --font-display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --font-body:"Atkinson Hyperlegible","Segoe UI",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#11151c; --surface:#1a2029; --fg:#eef1f5; --muted:#a2acbb; --line:#2d3542;
+    --red:#d9334a; --red-ink:#ffffff; --yellow:#f5c518; --yellow-ink:#231a00; --blue:#6f9ef0; --blue-ink:#0b1a33;
+    --focus:#8ab4ff; --ok:#7fd59b; --ok-bg:#16301f; --bad:#ff9b9b; --bad-bg:#3a1a1a; --tip:#3a3010;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#11151c; --surface:#1a2029; --fg:#eef1f5; --muted:#a2acbb; --line:#2d3542;
+  --red:#d9334a; --red-ink:#ffffff; --yellow:#f5c518; --yellow-ink:#231a00; --blue:#6f9ef0; --blue-ink:#0b1a33;
+  --focus:#8ab4ff; --ok:#7fd59b; --ok-bg:#16301f; --bad:#ff9b9b; --bad-bg:#3a1a1a; --tip:#3a3010;
+  color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:17px;line-height:1.5}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}
+button{font:inherit;color:inherit}
+button:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+p{margin:0}
+.wrap{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wcol{max-width:720px;margin-inline:auto;min-width:0}
+
+/* header + flikar */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--surface);border-bottom:1px solid var(--line)}
+.top .wcol{display:flex;flex-direction:column;gap:6px;padding-block:12px 0}
+.brand{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.flag{display:flex;width:40px;height:8px;border-radius:3px;overflow:hidden;flex:0 0 auto}
+.flag span:nth-child(1),.flag span:nth-child(3){flex:1;background:var(--red)}
+.flag span:nth-child(2){flex:2;background:var(--yellow)}
+.brand h1{margin:0;font-family:var(--font-display);font-weight:800;font-size:1.35rem}
+.tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin-inline:-4px;padding:4px 4px 0}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:0 0 auto;border:0;background:transparent;padding:8px 12px 10px;font-family:var(--font-display);font-weight:700;font-size:.95rem;color:var(--muted);border-bottom:3px solid transparent;cursor:pointer;white-space:nowrap}
+.tab[aria-selected="true"]{color:var(--fg);border-bottom-color:var(--red)}
+main .wcol{padding-block:20px 40px;display:flex;flex-direction:column;gap:16px}
+.panel{display:flex;flex-direction:column;gap:14px}
+.phead h2{margin:0;font-family:var(--font-display);font-weight:800;font-size:1.6rem;line-height:1.15}
+.phead p{color:var(--muted);margin-top:4px;max-width:60ch}
+.kicker{font-size:.78rem;text-transform:uppercase;letter-spacing:.09em;color:var(--muted);font-weight:700}
+
+/* listor (del 1 och 2) */
+.seg{display:flex;flex-wrap:wrap;gap:6px;background:var(--line);padding:4px;border-radius:12px;width:fit-content;max-width:100%}
+.seg button{border:0;background:transparent;padding:7px 12px;border-radius:9px;font-weight:700;font-size:.9rem;color:var(--muted);cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--surface);color:var(--fg)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.btn{border:2px solid var(--fg);background:var(--fg);color:var(--bg);padding:9px 16px;border-radius:999px;font-weight:700;cursor:pointer;font-size:.95rem;min-height:42px}
+.btn.ghost{background:transparent;color:var(--fg)}
+.hint{font-size:.88rem;color:var(--muted)}
+.lines{display:flex;flex-direction:column;gap:16px}
+.sec{display:flex;flex-direction:column;gap:8px}
+.sec h3{margin:0;font-size:.78rem;text-transform:uppercase;letter-spacing:.09em;color:var(--muted)}
+.line{display:grid;grid-template-columns:1fr auto;gap:4px 10px;padding:10px 12px;border-radius:10px;background:var(--surface);border:1px solid var(--line);align-items:start;cursor:pointer}
+.line .es-t{font-size:1.08rem;font-weight:700;grid-column:1}
+.line .sv-t{color:var(--muted);font-size:.92rem;grid-column:1}
+.line .tools{grid-column:2;grid-row:1 / span 2;display:flex;flex-direction:column;gap:4px;align-items:flex-end}
+.tag{font-size:.7rem;text-transform:uppercase;letter-spacing:.06em;font-weight:700;padding:2px 7px;border-radius:999px;background:var(--bg);color:var(--muted)}
+.spk{border:2px solid var(--line);background:var(--surface);border-radius:8px;width:36px;height:32px;cursor:pointer;font-size:.95rem;line-height:1}
+.hide-es .line .es-t{filter:blur(7px)} .hide-es .line.reveal .es-t{filter:none}
+.hide-sv .line .sv-t{filter:blur(6px)} .hide-sv .line.reveal .sv-t{filter:none}
+/* samtalet: kompisens repliker till vänster, hans egna indragna till höger */
+.talk .line.other{margin-right:9%}
+.talk .line.me{margin-left:9%;border-color:var(--muted)}
+.hide-me .line.me .es-t{filter:blur(7px)} .hide-me .line.me.reveal .es-t{filter:none}
+.ut{font-weight:400;font-size:.85em;color:var(--muted);white-space:nowrap}
+.tip{background:var(--tip);border-radius:10px;padding:10px 12px;font-size:.92rem}
+details{border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--surface)}
+summary{cursor:pointer;font-weight:700}
+
+/* samtalskort */
+.flash{position:relative;min-height:200px;border-radius:12px;background:var(--surface);border:2px solid var(--line);display:flex;flex-direction:column;gap:12px;align-items:center;justify-content:center;text-align:center;padding:28px 20px;cursor:pointer;user-select:none}
+.flash .front{font-size:1.6rem;font-weight:800;font-family:var(--font-display);text-wrap:balance}
+.flash .back{font-size:1.15rem;font-weight:700;color:var(--muted);text-wrap:balance}
+.flash .hint2{position:absolute;bottom:10px;left:0;right:0;font-size:.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.flash .src{position:absolute;top:10px;right:14px;font-size:.75rem;color:var(--muted)}
+.flash .kind{position:absolute;top:10px;left:14px;font-size:.75rem;font-weight:700;color:var(--muted)}
+footer.wrap{padding-block:12px 24px;color:var(--muted);font-size:.82rem;text-align:center}
+</style>
+
+<header class="top wrap">
+  <div class="wcol">
+    <div class="brand"><div class="flag" aria-hidden="true"><span></span><span></span><span></span></div><h1>Jons spanskaträning</h1></div>
+    <nav class="tabs" role="tablist" aria-label="Delar" id="tabs">
+      <button class="tab" role="tab" data-panel="presentation" aria-selected="true">Presentera</button>
+      <button class="tab" role="tab" data-panel="fragor">Frågor</button>
+      <button class="tab" role="tab" data-panel="samtal">Samtal</button>
+      <button class="tab" role="tab" data-panel="prov">Kort</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap"><div class="wcol">
+
+<!-- ========== 1 PRESENTERA DIG ========== -->
+<section class="panel" id="panel-presentation">
+  <div class="phead"><p class="kicker">Del 1</p><h2>Presentera dig själv</h2><p>Din presentation i jag-form. Läs, lyssna, säg den högt, och öva sedan tills den sitter utan att titta.</p></div>
+  <div class="seg modes" role="group" aria-label="Läge">
+    <button aria-pressed="true" data-mode="read">Läs &amp; lyssna</button>
+    <button aria-pressed="false" data-mode="hide-es">Dölj spanskan</button>
+    <button aria-pressed="false" data-mode="hide-sv">Dölj svenskan</button>
+  </div>
+  <div class="row">
+    <button class="btn" id="speakAll">🔊 Spela upp hela</button>
+  </div>
+  <div class="tip"><b>Lärarens två regler</b><br>1. Börja med vem, sedan verbet, sedan resten: <b>Yo soy de Suecia.</b> Säg hellre två korta meningar än en lång.<br>2. Säg aldrig ”Madrids clima”. Vänd på det med <b>de</b>: <b>el clima de Madrid</b> (Madrids klimat), <b>el perro de mi familia</b> (min familjs hund).</div>
+  <p class="hint">Uttalet står i parentes vid svåra ord. Accenten visar var betoningen ligger, och <b>h</b> där är ett kraftigt, hest h. Rösten läspar på c och z som i Spanien. Ett vanligt s, som i parentesen, är lika rätt.</p>
+  <p class="hint">Tryck på en rad för att visa det dolda. Raderna märkta <i>valfri</i> kan du stryka eller byta.</p>
+  <div class="lines" id="presLines"></div>
+</section>
+
+<!-- ========== 2 STÄLLA FRÅGOR ========== -->
+<section class="panel" id="panel-fragor" hidden>
+  <div class="phead"><p class="kicker">Del 2</p><h2>Ställa frågor</h2><p>Frågor du ska kunna ställa – samma saker som du själv berättar om i del 1. Läs, lyssna, säg dem högt och öva sedan utan att titta.</p></div>
+  <div class="seg modes" role="group" aria-label="Läge">
+    <button aria-pressed="true" data-mode="read">Läs &amp; lyssna</button>
+    <button aria-pressed="false" data-mode="hide-es">Dölj spanskan</button>
+    <button aria-pressed="false" data-mode="hide-sv">Dölj svenskan</button>
+  </div>
+  <div class="row"><button class="btn" id="speakAllQ">🔊 Spela upp alla</button></div>
+  <p class="hint">Tryck på en rad för att visa det dolda.</p>
+  <div class="lines" id="fragLines"></div>
+</section>
+
+<!-- ========== 3 SAMTAL ========== -->
+<section class="panel" id="panel-samtal" hidden>
+  <div class="phead"><p class="kicker">Del 3</p><h2>Samtal: frågor och svar</h2><p>Välj om du svarar eller frågar. Kompisens svar är exempel.</p></div>
+  <div class="seg" id="talkRole" role="group" aria-label="Din roll">
+    <button aria-pressed="true" data-role="svara">Jag svarar</button>
+    <button aria-pressed="false" data-role="fraga">Jag frågar</button>
+  </div>
+  <div class="seg modes" role="group" aria-label="Läge">
+    <button aria-pressed="true" data-mode="read">Läs &amp; lyssna</button>
+    <button aria-pressed="false" data-mode="hide-me">Dölj mina repliker</button>
+    <button aria-pressed="false" data-mode="hide-es">Dölj spanskan</button>
+  </div>
+  <div class="row"><button class="btn" id="speakAllT">🔊 Spela upp hela</button></div>
+  <p class="hint">Tryck på en rad för att visa det dolda.</p>
+  <div class="lines talk" id="talkLines"></div>
+</section>
+
+<!-- ========== 4 KORT ========== -->
+<section class="panel" id="panel-prov" hidden>
+  <div class="phead"><p class="kicker">Del 4</p><h2>Blandade kort</h2><p>Ibland får du en fråga och svarar högt. Ibland ska du ställa frågan. Tryck sedan på kortet för att se ett bra svar.</p></div>
+  <div class="flash" id="oCard" tabindex="0" role="button" aria-label="Visa svaret">
+    <span class="kind" id="oKind"></span>
+    <span class="src" id="oCount"></span>
+    <div class="front" id="oQ"></div>
+    <div class="back" id="oA" hidden></div>
+    <span class="hint2" id="oHint"></span>
+  </div>
+  <div class="row">
+    <button class="btn ghost" id="oSpeakQ">🔊 Lyssna på frågan</button>
+    <button class="btn" id="oNext">Nästa kort →</button>
+  </div>
+  <div class="tip">Svara med en mening till om du kan, och fråga tillbaka: <b>¿Y tú?</b> Det visar läraren att du både kan svara och ställa frågor.</div>
+</section>
+
+</div></main>
+<footer class="wrap">Inför det muntliga provet onsdag 9 december.</footer>
+
+<script>
+const $=(s,r=document)=>r.querySelector(s);
+const $$=(s,r=document)=>Array.from(r.querySelectorAll(s));
+const rnd=n=>Math.floor(Math.random()*n);
+const shuffle=a=>{const b=a.slice();for(let i=b.length-1;i>0;i--){const j=rnd(i+1);[b[i],b[j]]=[b[j],b[i]];}return b;};
+
+/* ---------- uppläsning: inspelade klipp, ett per spansk mening (audio/NN.mp3) ---------- */
+/* Rösten är Piper es_ES-davefx (CC0), inspelad i lugn takt. Samma ljud på alla enheter, ingen röst från webbläsaren.
+   Ett enda ljudelement återanvänds, så att flera klipp i rad får spelas på mobilen. */
+const CLIPS={"¡Hola! Me llamo Jon.":"01","Tengo quince años.":"02","Tengo un hermano. Se llama Elias.":"03","Elias tiene dieciocho años.":"04","Mis padres se llaman Stefan y Cecilia.":"05","Tenemos un perro. Se llama Java.":"06","Soy de Suecia.":"07","Vivo en Mora con mi familia.":"08","Mora está en Dalarna.":"09","Este fin de semana he entrenado en el gimnasio.":"10","He jugado a videojuegos con mis amigos.":"11","Este verano he estado con mis amigos.":"12","He ido al cine y he visto una película.":"13","He estado enfermo.":"14","En las vacaciones de Navidad voy a esquiar con mi familia.":"15","Voy a estar con mis amigos.":"16","En el futuro voy a estudiar en la universidad.":"17","En el futuro voy a viajar a España.":"18","Eso es todo. ¿Y tú?":"19","¡Hola! ¿Qué tal?":"20","¿Cómo te llamas?":"21","¿Cuántos años tienes?":"22","¿Tienes hermanos?":"23","¿Cuántos años tiene tu hermano?":"24","¿Cómo se llaman tus padres?":"25","¿De dónde eres?":"26","¿Dónde vives?":"27","¿Qué has hecho este fin de semana?":"28","¿Qué has hecho este verano?":"29","¿Qué vas a hacer en las vacaciones de Navidad?":"30","¿Qué vas a hacer en el futuro?":"31","¿Y tú?":"32","Yo también.":"33","¡Qué bien!":"34","¿Por qué?":"35","Otra vez, por favor.":"36","Bien, gracias.":"37","Muy bien, gracias.":"38","Me llamo Jon.":"39","Me llamo Alex.":"40","Tengo dieciséis años.":"41","Sí, tengo un hermano. Se llama Elias.":"42","Sí, tengo un hermano. Se llama Leo.":"43","Tiene dieciocho años.":"44","Tiene doce años.":"45","Se llaman Stefan y Cecilia.":"46","Se llaman Anna y Erik.":"47","Yo también soy de Suecia.":"48","Yo también vivo en Mora.":"49","He entrenado en el gimnasio.":"50","He estado con mis amigos.":"51","He estado con mi familia.":"52","Voy a esquiar con mi familia.":"53","Voy a estudiar en la universidad.":"54","Voy a viajar a España.":"55","Adiós. ¡Hasta luego!":"56","¡Hasta luego!":"57"};
+let player=null, queue=[];
+function playNext(){
+  const t=queue.shift(); if(t==null) return;
+  const id=CLIPS[t]; if(!id){ playNext(); return; }
+  try{
+    if(!player){ player=new Audio(); player.addEventListener('ended',playNext); player.addEventListener('error',playNext); }
+    player.src='audio/'+id+'.mp3'; const p=player.play(); if(p&&p.catch) p.catch(()=>{});
+  }catch(e){}
+}
+function speak(texts){ try{ if(player) player.pause(); }catch(e){} queue=[].concat(texts); playNext(); }
+
+/* ---------- flikar ---------- */
+const panels=['presentation','fragor','samtal','prov'];
+function showPanel(name){
+  if(!panels.includes(name)) name='presentation';
+  panels.forEach(p=>{$('#panel-'+p).hidden=p!==name;});
+  $$('#tabs .tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.panel===name?'true':'false'));
+  if(location.hash!=='#'+name){try{history.replaceState(null,'','#'+name);}catch(e){}}
+  window.scrollTo({top:0});
+}
+$$('#tabs .tab').forEach(t=>t.addEventListener('click',()=>showPanel(t.dataset.panel)));
+window.addEventListener('hashchange',()=>showPanel(location.hash.slice(1)));
+
+/* ---------- listor: Läs & lyssna / Dölj spanskan / Dölj svenskan ---------- */
+$$('.panel').forEach(panel=>{
+  const seg=$('.seg.modes',panel), lines=$('.lines',panel); if(!seg||!lines) return;
+  $$('button',seg).forEach(b=>b.addEventListener('click',()=>{
+    $$('button',seg).forEach(x=>x.setAttribute('aria-pressed','false')); b.setAttribute('aria-pressed','true');
+    lines.classList.toggle('hide-es',b.dataset.mode==='hide-es'); lines.classList.toggle('hide-sv',b.dataset.mode==='hide-sv'); lines.classList.toggle('hide-me',b.dataset.mode==='hide-me');
+    $$('.line.reveal',lines).forEach(r=>r.classList.remove('reveal'));
+  }));
+});
+/* Uttal i parentes vid ord som uttalas annorlunda än de stavas (stumt h, ll, ñ, qu, j, g före i, ch, c före e och i, z).
+   Accenten visar betoningen. h i uttalet = kraftigt, hest h. c och z skrivs med s (rösten läspar som i Spanien, båda är rätt). */
+const UTTAL={hola:'óla',llamo:'jámo',llama:'jáma',llaman:'jáman',llamas:'jámas',años:'ánjos',quince:'kínse',qué:'ke',
+  hermano:'ermáno',hermanos:'ermános',dieciocho:'diesiótjo',dieciséis:'diesiséjs',doce:'dóse',
+  he:'e',has:'as',hecho:'étjo',hacer:'asér',hasta:'ásta',
+  jugado:'hugádo',videojuegos:'video-huégos',viajar:'viahár',gimnasio:'himnásio',esquiar:'eskiár',
+  cine:'síne',vacaciones:'vakasiónes',gracias:'grásias',suecia:'suésia',vez:'ves',españa:'espánja'};
+const ut=t=>t.replace(/[A-Za-zÁÉÍÓÚÜÑáéíóúüñ]+/g,w=>{const u=UTTAL[w.toLowerCase()];return u?w+' <span class="ut">('+u+')</span>':w;});
+function renderLines(container,sections){
+  sections.forEach(sec=>{
+    const d=document.createElement('div'); d.className='sec'; if(sec.id) d.dataset.ch=sec.id; d.innerHTML='<h3>'+sec.h+'</h3>'+(sec.note?'<p class="hint">'+sec.note+'</p>':'');
+    sec.lines.forEach(l=>{
+      const row=document.createElement('div'); row.className='line'+(l.who?' '+l.who:'');
+      row.innerHTML='<div class="es-t">'+ut(l.es)+'</div><div class="sv-t">'+l.sv+'</div><div class="tools"></div>';
+      const tools=$('.tools',row);
+      if(l.who){const t=document.createElement('span');t.className='tag';t.textContent=l.who==='me'?'Du':'Kompisen';tools.appendChild(t);}
+      if(l.opt){const t=document.createElement('span');t.className='tag';t.textContent='valfri';tools.appendChild(t);}
+      const b=document.createElement('button'); b.className='spk'; b.title='Lyssna'; b.textContent='🔊'; b.addEventListener('click',e=>{e.stopPropagation();speak(l.speak||l.es);}); tools.appendChild(b);
+      row.addEventListener('click',()=>row.classList.toggle('reveal'));
+      d.appendChild(row);
+    });
+    container.appendChild(d);
+  });
+}
+
+/* ======================= 1 PRESENTERA DIG ======================= */
+/* Ordnad efter lärarens punkter inför det muntliga provet 9 december:
+   1 presentera sig och familjen, 2 varifrån man är och var man bor,
+   3 vad man har gjort (he + -ado/-ido), 4 planer och lovet (voy a + grundform).
+   Korta meningar: vem + verb + resten. opt = valfri rad. note = mönstret, visas en gång under rubriken. */
+const PRES=[
+  {h:'1 · Jag och min familj',lines:[
+    {es:'¡Hola! Me llamo Jon.',sv:'Hej! Jag heter Jon.'},
+    {es:'Tengo quince años.',sv:'Jag är femton år.'},
+    {es:'Tengo un hermano. Se llama Elias.',sv:'Jag har en bror. Han heter Elias.'},
+    {es:'Elias tiene dieciocho años.',sv:'Elias är arton år.'},
+    {es:'Mis padres se llaman Stefan y Cecilia.',sv:'Mina föräldrar heter Stefan och Cecilia.'},
+    {es:'Tenemos un perro. Se llama Java.',sv:'Vi har en hund. Den heter Java.',opt:true}]},
+  {h:'2 · Varifrån jag är och var jag bor',lines:[
+    {es:'Soy de Suecia.',sv:'Jag är från Sverige.'},
+    {es:'Vivo en Mora con mi familia.',sv:'Jag bor i Mora med min familj.'},
+    {es:'Mora está en Dalarna.',sv:'Mora ligger i Dalarna.',opt:true}]},
+  {h:'3 · Vad jag har gjort',note:'Mönstret: <b>he</b> + verbet med <b>-ado</b> eller <b>-ido</b>. Tre är annorlunda: <b>ido</b> (åkt, gått), <b>visto</b> (sett), <b>hecho</b> (gjort).',lines:[
+    {es:'Este fin de semana he entrenado en el gimnasio.',sv:'I helgen har jag tränat på gymmet.'},
+    {es:'He jugado a videojuegos con mis amigos.',sv:'Jag har spelat dataspel med mina kompisar.'},
+    {es:'Este verano he estado con mis amigos.',sv:'I somras har jag varit med mina kompisar.'},
+    {es:'He ido al cine y he visto una película.',sv:'Jag har gått på bio och sett en film.',opt:true},
+    {es:'He estado enfermo.',sv:'Jag har varit sjuk.',opt:true}]},
+  {h:'4 · Vad jag ska göra',note:'Mönstret: <b>voy a</b> + verbet i grundform.',lines:[
+    {es:'En las vacaciones de Navidad voy a esquiar con mi familia.',sv:'På jullovet ska jag åka skidor med min familj.'},
+    {es:'Voy a estar con mis amigos.',sv:'Jag ska vara med mina kompisar.',opt:true},
+    {es:'En el futuro voy a estudiar en la universidad.',sv:'I framtiden ska jag plugga på universitetet.'},
+    {es:'En el futuro voy a viajar a España.',sv:'I framtiden ska jag resa till Spanien.',opt:true}]},
+  {h:'Avslutning',lines:[{es:'Eso es todo. ¿Y tú?',sv:'Det var allt. Och du?'}]}
+];
+renderLines($('#presLines'),PRES);
+$('#speakAll').addEventListener('click',()=>speak(PRES.flatMap(s=>s.lines.filter(l=>!l.opt).map(l=>l.es))));
+
+/* ======================= 2 STÄLLA FRÅGOR ======================= */
+/* Samma fyra punkter som i del 1. Svaren på frågorna står i samtalet i del 3. */
+const FRAGQ=[
+  {h:'Hälsa',lines:[
+    {es:'¡Hola! ¿Qué tal?',sv:'Hej! Hur är det?'}]},
+  {h:'1 · Om dig och familjen',lines:[
+    {es:'¿Cómo te llamas?',sv:'Vad heter du?'},
+    {es:'¿Cuántos años tienes?',sv:'Hur gammal är du?'},
+    {es:'¿Tienes hermanos?',sv:'Har du syskon?'},
+    {es:'¿Cuántos años tiene tu hermano?',sv:'Hur gammal är din bror?'},
+    {es:'¿Cómo se llaman tus padres?',sv:'Vad heter dina föräldrar?'}]},
+  {h:'2 · Varifrån och var',lines:[
+    {es:'¿De dónde eres?',sv:'Varifrån är du?'},
+    {es:'¿Dónde vives?',sv:'Var bor du?'}]},
+  {h:'3 · Vad du har gjort',lines:[
+    {es:'¿Qué has hecho este fin de semana?',sv:'Vad har du gjort i helgen?'},
+    {es:'¿Qué has hecho este verano?',sv:'Vad har du gjort i somras?'}]},
+  {h:'4 · Vad du ska göra',lines:[
+    {es:'¿Qué vas a hacer en las vacaciones de Navidad?',sv:'Vad ska du göra på jullovet?'},
+    {es:'¿Qué vas a hacer en el futuro?',sv:'Vad ska du göra i framtiden?'}]},
+  {h:'Håll igång samtalet',lines:[
+    {es:'¿Y tú?',sv:'Och du?'},
+    {es:'Yo también.',sv:'Jag också.'},
+    {es:'¡Qué bien!',sv:'Vad bra!'},
+    {es:'¿Por qué?',sv:'Varför?'},
+    {es:'Otra vez, por favor.',sv:'En gång till, tack.'}]}
+];
+renderLines($('#fragLines'),FRAGQ);
+$('#speakAllQ').addEventListener('click',()=>speak(FRAGQ.flatMap(s=>s.lines.map(l=>l.es))));
+
+/* ======================= 3 SAMTAL ======================= */
+/* Samtalet som frågor och svar, genom samma fyra punkter. q = frågan, me = hans eget svar, other = kompisens svar.
+   Rollen går att växla: "svara" = kompisen frågar och han svarar, "fraga" = han frågar och kompisen svarar.
+   Kompisens namn och svar (Alex, Leo, Anna och Erik) är påhittade exempel. */
+const SAMTAL=[
+  {h:'Hälsa',pairs:[
+    {q:{es:'¡Hola! ¿Qué tal?',sv:'Hej! Hur är det?'},me:{es:'Bien, gracias.',sv:'Bra, tack.'},other:{es:'Muy bien, gracias.',sv:'Mycket bra, tack.'}}]},
+  {h:'1 · Namn, ålder och familj',pairs:[
+    {q:{es:'¿Cómo te llamas?',sv:'Vad heter du?'},me:{es:'Me llamo Jon.',sv:'Jag heter Jon.'},other:{es:'Me llamo Alex.',sv:'Jag heter Alex.'}},
+    {q:{es:'¿Cuántos años tienes?',sv:'Hur gammal är du?'},me:{es:'Tengo quince años.',sv:'Jag är femton år.'},other:{es:'Tengo dieciséis años.',sv:'Jag är sexton år.'}},
+    {q:{es:'¿Tienes hermanos?',sv:'Har du syskon?'},me:{es:'Sí, tengo un hermano. Se llama Elias.',sv:'Ja, jag har en bror. Han heter Elias.'},other:{es:'Sí, tengo un hermano. Se llama Leo.',sv:'Ja, jag har en bror. Han heter Leo.'}},
+    {q:{es:'¿Cuántos años tiene tu hermano?',sv:'Hur gammal är din bror?'},me:{es:'Tiene dieciocho años.',sv:'Han är arton år.'},other:{es:'Tiene doce años.',sv:'Han är tolv år.'}},
+    {q:{es:'¿Cómo se llaman tus padres?',sv:'Vad heter dina föräldrar?'},me:{es:'Se llaman Stefan y Cecilia.',sv:'De heter Stefan och Cecilia.'},other:{es:'Se llaman Anna y Erik.',sv:'De heter Anna och Erik.'}}]},
+  {h:'2 · Varifrån och var',pairs:[
+    {q:{es:'¿De dónde eres?',sv:'Varifrån är du?'},me:{es:'Soy de Suecia.',sv:'Jag är från Sverige.'},other:{es:'Yo también soy de Suecia.',sv:'Jag är också från Sverige.'}},
+    {q:{es:'¿Dónde vives?',sv:'Var bor du?'},me:{es:'Vivo en Mora con mi familia.',sv:'Jag bor i Mora med min familj.'},other:{es:'Yo también vivo en Mora.',sv:'Jag bor också i Mora.'}}]},
+  {h:'3 · Vad ni har gjort',pairs:[
+    {q:{es:'¿Qué has hecho este fin de semana?',sv:'Vad har du gjort i helgen?'},me:{es:'He entrenado en el gimnasio.',sv:'Jag har tränat på gymmet.'},other:{es:'He ido al cine y he visto una película.',sv:'Jag har gått på bio och sett en film.'}},
+    {q:{es:'¿Qué has hecho este verano?',sv:'Vad har du gjort i somras?'},me:{es:'He estado con mis amigos.',sv:'Jag har varit med mina kompisar.'},other:{es:'He estado con mi familia.',sv:'Jag har varit med min familj.'}}]},
+  {h:'4 · Vad ni ska göra',pairs:[
+    {q:{es:'¿Qué vas a hacer en las vacaciones de Navidad?',sv:'Vad ska du göra på jullovet?'},me:{es:'Voy a esquiar con mi familia.',sv:'Jag ska åka skidor med min familj.'},other:{es:'Voy a estar con mis amigos.',sv:'Jag ska vara med mina kompisar.'}},
+    {q:{es:'¿Qué vas a hacer en el futuro?',sv:'Vad ska du göra i framtiden?'},me:{es:'Voy a estudiar en la universidad.',sv:'Jag ska plugga på universitetet.'},other:{es:'Voy a viajar a España.',sv:'Jag ska resa till Spanien.'}}]},
+  {h:'Avsluta',pairs:[
+    {q:{es:'Adiós. ¡Hasta luego!',sv:'Hej då. Vi ses!'},me:{es:'¡Hasta luego!',sv:'Vi ses!'},other:{es:'¡Hasta luego!',sv:'Vi ses!'}}]}
+];
+let talkRole='svara', talkNow=[];
+function talkRender(){
+  const svara=talkRole==='svara', box=$('#talkLines');
+  const secs=SAMTAL.map(s=>({h:s.h,lines:s.pairs.flatMap(p=>[
+    {es:p.q.es,sv:p.q.sv,who:svara?'other':'me'},
+    svara?{es:p.me.es,sv:p.me.sv,who:'me'}:{es:p.other.es,sv:p.other.sv,who:'other'}])}));
+  talkNow=secs.flatMap(s=>s.lines); box.innerHTML=''; renderLines(box,secs);
+}
+$$('#talkRole button').forEach(b=>b.addEventListener('click',()=>{
+  talkRole=b.dataset.role; $$('#talkRole button').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false')); talkRender();
+}));
+talkRender();
+$('#speakAllT').addEventListener('click',()=>speak(talkNow.map(l=>l.es)));
+
+/* ======================= 4 KORT ======================= */
+/* Två sorters kort ur samtalet i del 3: "svara" (frågan på spanska, han svarar högt)
+   och "fraga" (frågan på svenska, han ställer den på spanska). */
+const TALK=SAMTAL.filter(s=>/^\d/.test(s.h)).flatMap(s=>s.pairs);
+const CARDS=TALK.map(p=>({kind:'svara',front:p.q.es,back:p.me.es})).concat(TALK.map(p=>({kind:'fraga',front:p.q.sv,back:p.q.es})));
+let oOrder=shuffle(CARDS), oI=0, oShown=false;
+function oRender(){
+  oShown=false; const c=oOrder[oI], svara=c.kind==='svara';
+  $('#oKind').textContent=svara?'Du får frågan. Svara högt.':'Ställ frågan på spanska.';
+  $('#oQ').textContent=c.front; $('#oA').textContent=c.back; $('#oA').hidden=true;
+  $('#oHint').textContent=svara?'Tryck för att se ett bra svar':'Tryck för att se frågan på spanska'; $('#oHint').hidden=false;
+  $('#oSpeakQ').style.visibility=svara?'visible':'hidden';
+  $('#oCount').textContent=(oI+1)+' / '+CARDS.length;
+}
+function oFlip(){oShown=!oShown;$('#oA').hidden=!oShown;$('#oHint').hidden=oShown;if(oShown)speak(oOrder[oI].back);}
+$('#oCard').addEventListener('click',oFlip);
+$('#oCard').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();oFlip();}});
+$('#oNext').addEventListener('click',()=>{oI++;if(oI>=oOrder.length){oOrder=shuffle(CARDS);oI=0;}oRender();});
+$('#oSpeakQ').addEventListener('click',()=>speak(oOrder[oI].front));
+oRender();
+
+showPanel(location.hash.slice(1)||'presentation');
+</script>
+
+</body></html>
